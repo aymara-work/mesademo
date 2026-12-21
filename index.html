@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mesa de examen oral · Física I</title>
-<meta name="claude:search" content="Sistema de mesa de examen final oral integrador de Física I. El estudiante se inscribe, el sistema sortea dos tarjetas de ejes distintos del banco oficial, elige una de forma definitiva y recibe las preguntas guía con un instructivo para prepararse con inteligencia artificial. El tribunal califica con la rúbrica institucional por profesor, consolida la nota y genera la ficha individual y el acta de la mesa.">
+<meta name="claude:search" content="Demostración del protocolo de examen final integrador mediante tarjetas de Física I. Presenta la fundamentación y el banco público de tarjetas, simula la actividad de sorteo de Moodle (una tarjeta, opción de pedir una segunda y elección irrevocable con registro de cada operación), da al estudiante preguntas probables y prompts para prepararse con IA, y permite al tribunal calificar con una rúbrica ponderada y generar la ficha individual, el horario y el acta de la mesa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
@@ -125,33 +125,138 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .flip{animation:in .5s ease both}.flip+.flip{animation-delay:.15s}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.simbar{background:var(--acc);color:#fff;font-size:14px}.simbar .wrap{padding-block:8px}.simbar .btn{border-color:#fff;color:#fff}
+.secnav{display:flex;gap:6px;padding:4px 0 8px;white-space:nowrap}.secnav a{flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--paper);font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+@media(min-width:900px){.secnav{position:sticky;top:0;z-index:3;background:var(--bg)}}
+.doc .panel h2{margin-bottom:10px}.doc .panel p{max-width:75ch}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:10px}
+ul.chk{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}ul.chk li{padding-left:22px;position:relative}ul.chk li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:2px;background:var(--acc)}ul.chk.sm{font-size:14px;color:var(--mut)}
+.big b{font-size:44px;font-weight:500;line-height:1;margin-right:6px}
+.bars{display:grid;gap:10px;margin:12px 0}.bar-r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 56px;gap:12px;align-items:center}
+.bar-r .bl b{display:block;font-weight:500}.bar-r .bl span{display:block;font-size:13px;color:var(--mut);line-height:1.35}.bar-r.sm .bl span{font-size:12.5px}
+.bt{height:14px;background:var(--soft);border:1px solid var(--line);border-radius:3px;overflow:hidden}.bt i{display:block;height:100%;background:var(--ink)}
+.bars.wide .bt i{background:var(--acc)}.bv{text-align:right;font-weight:500;font-size:18px}
+@media(max-width:600px){.bar-r{grid-template-columns:minmax(0,1fr) 48px}.bar-r .bt{grid-column:1/-1;grid-row:2}}
+.tlbar{display:flex;gap:4px}.seg{padding:12px;border-radius:8px;color:#fff;min-width:0}.seg b{display:block;font-size:22px;font-weight:500}.seg span{font-size:13px;line-height:1.3;display:block}
+.seg.s0{background:#111214}.seg.s1{background:#45474c}.seg.s2{background:var(--acc)}
+:root[data-theme=dark] .seg.s0,:root:not([data-theme=light]) .seg.s0{outline:1px solid var(--line)}
+.callout{border-left:3px solid var(--acc);padding:8px 0 8px 14px;background:var(--soft);margin-top:14px;font-size:15px}
+.orgbar{display:flex;gap:4px}.blk{background:var(--ink);color:var(--paper);border-radius:8px;padding:10px;min-width:0}.blk b{display:block;font-weight:500}.blk span{font-size:12.5px;display:block;line-height:1.3}
+.dots{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}.dots i{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.brk{border:1.5px dashed var(--acc);border-radius:8px;display:grid;place-content:center;text-align:center;color:var(--acc-ink);min-width:44px}.brk b{font-size:18px;font-weight:500}.brk span{font-size:12px}
+.orgax{position:relative;height:20px;font-size:13px;color:var(--mut);margin:6px 18px 0}.orgax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:600px){.orgax{display:none}}
+@media(max-width:600px){.orgbar{flex-direction:column}.brk{padding:6px}}
+.gar{border-top:2px solid var(--ink);padding-top:10px}.gar p{font-size:15px}.gar a{font-size:14px}
+.filt{margin-bottom:14px}.fb{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:14px}.fb[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;padding-bottom:20px}.bgrid .sit{font-size:14.5px}
+.sum{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+.ck{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;margin:6px 0}.ck input{width:20px;min-height:20px;flex:none}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rrow .nm{font-weight:500}.rrow .nm small{display:block;font-weight:400;color:var(--mut);font-size:13px;line-height:1.35}
+.nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.nb{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer;font-size:15px}.nb[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:760px){.rrow{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.banner span b{font-weight:600}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="brand"><b>Física I · Mesa de examen oral integrador</b>UTN Facultad Regional San Rafael · Departamento de Materias Básicas</div>
+  <div class="brand"><b>Física I · Examen final integrador mediante tarjetas</b>Universidad Tecnológica Nacional · Departamento de Materias Básicas</div>
   <nav class="tabs" aria-label="Vistas">
+    <a href="#protocolo">Protocolo</a>
+    <a href="#banco">Banco</a>
     <a href="#estudiante">Estudiante</a>
     <a href="#tribunal">Tribunal</a>
-    <a href="#acta">Acta de la mesa</a>
+    <a href="#acta">Acta</a>
   </nav>
   <span class="chip" id="modo">Conectando…</span>
 </div></header>
+<div id="simbar" class="simbar hidden"><div class="wrap row"><span id="simtxt"></span><span class="sp"></span><button class="btn ghost sm" id="b-sim-off">Volver a la hora real</button></div></div>
 
 <main class="wrap">
 
-<!-- ═════════ ESTUDIANTE ═════════ -->
-<section id="v-estudiante" class="view">
+<!-- ═════════ PROTOCOLO ═════════ -->
+<section id="v-protocolo" class="view">
   <div class="hero">
-    <h1>Inscribite, recibí tus dos tarjetas y elegí cuál defender</h1>
-    <p class="lead">El sistema sortea dos tarjetas de ejes distintos del Banco Oficial de 53 tarjetas. Elegís una, la elección queda registrada y no se puede cambiar, y desde ese momento tenés las preguntas guía y un instructivo para preparar la defensa oral.</p>
+    <h1>Propuesta de protocolo de examen final integrador mediante tarjetas en Moodle</h1>
+    <p class="lead">Modalidad de evaluación final para estudiantes que alcanzaron los aprendizajes mínimos del cursado, pero no las condiciones de aprobación directa. Acredita los resultados de aprendizaje esenciales mediante preparación autónoma, exposición individual y coloquio integrador. Documento para consideración del Consejo Departamental · Versión de trabajo.</p>
+    <div class="scale" id="escala-p"></div>
+  </div>
+
+  <nav class="scroll secnav" aria-label="Secciones"><a href="#" data-go="s1">1. Objeto</a><a href="#" data-go="s2">2. Banco</a><a href="#" data-go="s3">3. Sorteo</a><a href="#" data-go="s4">4. Coloquio</a><a href="#" data-go="s5">5. Rúbrica</a><a href="#" data-go="s6">6. Organización</a><a href="#" data-go="s7">7. Garantías</a><a href="#" data-go="s8">8. Piloto</a><a href="#" data-go="s9">9. Consejo</a></nav>
+
+  <div class="doc">
+    <article class="panel" id="s1"><h2>1. Objeto y fundamento</h2>
+      <p>Establecer una modalidad de evaluación final para estudiantes que alcanzaron los aprendizajes mínimos del cursado, pero no las condiciones de aprobación directa. Se propone acreditar los resultados de aprendizaje esenciales mediante preparación autónoma, exposición individual y coloquio integrador.</p>
+      <p>La propuesta se encuadra conceptualmente en el régimen de aprobación no directa de la Ordenanza UTN N.º 1549 y deberá revisarse conforme a sus modificatorias y a la normativa institucional aplicable.</p></article>
+
+    <article class="panel" id="s2"><h2>2. Banco de tarjetas integradoras</h2>
+      <p>Cada cátedra elabora un banco de tarjetas de complejidad comparable, vinculadas al programa vigente. Las preguntas orientan la preparación y no limitan las preguntas complementarias del coloquio.</p>
+      <div class="cols2">
+        <div><h3>Contenido de cada tarjeta</h3><ul class="chk"><li>Título</li><li>Situación o problema</li><li>Consignas de desarrollo</li><li>Resultados de aprendizaje evaluados</li><li>Recursos permitidos</li><li>Entre tres y cinco preguntas probables del tribunal</li></ul></div>
+        <div><h3>Banco de Física I</h3><p class="big"><b id="nb-tarj">53</b> tarjetas en 8 ejes temáticos y un grupo transversal, cada una con cinco preguntas probables y una pregunta integradora reservada al tribunal.</p><div id="ejes-bars" class="bars"></div><p><a href="#banco">Ver el alcance temático del banco</a></p></div>
+      </div></article>
+
+    <article class="panel" id="s3"><h2>3. Sorteo y selección mediante el Campus Virtual Moodle</h2>
+      <ol class="steps">
+        <li><b>Habilitación.</b> La actividad se habilita con una anticipación de 72 horas al examen, en una ventana horaria comunicada previamente.</li>
+        <li><b>Primera asignación.</b> En el primer acceso, el sistema asigna aleatoriamente una tarjeta. El estudiante puede aceptarla o solicitar una segunda tarjeta distinta.</li>
+        <li><b>Elección definitiva.</b> Si solicita la segunda tarjeta, visualiza ambas y confirma una sola como tema definitivo. La elección es irrevocable, salvo incidencia técnica documentada.</li>
+        <li><b>Registro.</b> El sistema registra identidad, tarjetas asignadas, fecha y hora de cada operación, tarjeta elegida y confirmación. La cátedra accede al registro antes de la mesa.</li>
+      </ol>
+      <p class="callout">La implementación exacta de dos tarjetas diferentes y elección definitiva puede requerir un complemento o desarrollo específico: el cuestionario estándar de Moodle no asegura por sí solo todo este flujo. Se deberá probar previamente con el equipo administrador del campus. Esta demostración reproduce el flujo completo para validarlo.</p></article>
+
+    <article class="panel" id="s4"><h2>4. Preparación, exposición y coloquio</h2>
+      <p>Durante las 72 horas el estudiante puede consultar bibliografía, simuladores y herramientas digitales, incluida IA generativa. El día del examen debe explicar y defender personalmente su trabajo, sin sustituir el razonamiento propio por material preparado.</p>
+      <div id="tiempos" class="tl" style="margin-top:16px"></div>
+      <p>El tribunal formula al menos una pregunta conceptual y otra de integración o modificación de condiciones. Se evalúa el dominio disciplinar, no la habilidad para impartir una clase.</p></article>
+
+    <article class="panel" id="s5"><h2>5. Rúbrica y aprobación</h2>
+      <div id="rub-p" class="bars wide"></div>
+      <p style="margin-top:14px">La calificación se ajusta a la escala institucional, con aprobación desde seis (6) puntos. La cátedra define previamente indicadores de desempeño y errores conceptuales críticos. La rúbrica es conocida por los estudiantes antes del sorteo.</p></article>
+
+    <article class="panel" id="s6"><h2>6. Organización para una mesa de 20 estudiantes</h2>
+      <p>Con 12 minutos por estudiante se requieren 240 minutos efectivos. Se organizan cuatro bloques de cinco estudiantes (60 minutos cada uno) y un descanso de 15 minutos: duración estimada de 4 horas y 15 minutos, por ejemplo de 8:00 a 12:15. Cada estudiante recibe horario individual.</p>
+      <div id="org" class="org" style="margin-top:16px"></div>
+      <p>Si el tribunal considera insuficiente el tiempo, se habilitan más turnos o tribunales reglamentariamente constituidos, en vez de reducir la calidad del coloquio.</p></article>
+
+    <article class="panel" id="s7"><h2>7. Garantías y contingencias</h2>
+      <div class="cols2" id="garantias"></div></article>
+
+    <article class="panel" id="s8"><h2>8. Implementación y evaluación piloto</h2>
+      <p>Se propone una experiencia piloto en Física I y/o Análisis Matemático I. El Departamento analizará tiempos reales, desempeño, equidad de las tarjetas, incidencias técnicas y valoración de estudiantes y tribunales. La adopción general requerirá aprobación por las instancias académicas competentes.</p></article>
+
+    <article class="panel" id="s9"><h2>9. Propuesta de tratamiento por el Consejo</h2>
+      <ol class="steps"><li>Solicitar a las cátedras interesadas un banco inicial de tarjetas y una rúbrica.</li><li>Encomendar al área de Campus Virtual la validación del mecanismo de dos asignaciones y elección definitiva.</li><li>Autorizar, si corresponde, una experiencia piloto y recibir un informe de evaluación antes de extender la modalidad.</li></ol>
+      <h3 style="margin-top:20px">Referencia normativa</h3>
+      <p class="note">Universidad Tecnológica Nacional. Ordenanza del Consejo Superior N.º 1549, Reglamento de Estudios para carreras de grado, y modificatorias. <a href="https://www.utn.edu.ar/images/Secretarias/SACAD/Documentos/Reglamentos/Ord-1549---Reglamento-de-Estudio.pdf" target="_blank" rel="noopener">Ver la ordenanza</a></p></article>
+  </div>
+</section>
+
+<!-- ═════════ BANCO ═════════ -->
+<section id="v-banco" class="view hidden">
+  <div class="hero">
+    <h1>Banco Oficial de Tarjetas · alcance temático</h1>
+    <p class="lead">Publicación previa del banco: situación, temas y resultados de aprendizaje de cada tarjeta. Las preguntas probables se entregan al estudiante con su tarjeta asignada; la pregunta integradora queda reservada al tribunal.</p>
+  </div>
+  <div class="row filt" id="filtros"></div>
+  <div class="bgrid" id="bgrid"></div>
+</section>
+
+<!-- ═════════ ESTUDIANTE ═════════ -->
+<section id="v-estudiante" class="view hidden">
+  <div class="hero">
+    <h1>Actividad de sorteo de la tarjeta</h1>
+    <p class="lead">Se habilita 72 horas antes del examen. Recibís una tarjeta al azar: podés aceptarla o pedir una segunda distinta y elegir una de las dos. La elección es irrevocable, salvo incidencia técnica documentada.</p>
     <div class="scale" id="escala"></div>
   </div>
 
   <div class="panel">
-    <div class="row"><h2>1. Inscripción a la mesa</h2></div>
-    <p class="note">En la implementación institucional estos datos llegan del usuario de Moodle del estudiante; acá se completan a mano para la demostración.</p>
+    <div class="row"><h2>1. Acceso a la actividad</h2></div>
+    <p class="note">En el Campus Virtual estos datos los aporta el usuario de Moodle del estudiante; en la demostración se completan a mano.</p>
     <div class="fields" style="margin-top:12px">
       <div><label for="f-legajo">Legajo</label><input id="f-legajo" inputmode="numeric" autocomplete="off"></div>
       <div><label for="f-apellido">Apellido</label><input id="f-apellido" autocomplete="off"></div>
@@ -160,31 +265,45 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       <div><label for="f-correo">Correo institucional</label><input id="f-correo" type="email" autocomplete="off"></div>
       <div><label for="f-mesa">Mesa</label><select id="f-mesa"></select></div>
     </div>
-    <p class="note" id="mesa-info" style="margin-top:10px"></p>
-    <div class="row" style="margin-top:12px">
-      <button class="btn acc" id="b-inscribir">Inscribirme y sortear tarjetas</button>
-      <button class="btn ghost" id="b-consultar">Ya me inscribí: ver mi tarjeta</button>
+    <details style="margin-top:12px"><summary class="sum">Solicitar adecuaciones razonables</summary>
+      <div style="margin-top:8px"><label for="f-adec">Describí la adecuación que necesitás. La cátedra la ve antes de la mesa.</label><textarea id="f-adec"></textarea></div></details>
+    <div id="ventana" class="banner"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn acc" id="b-acceder">Ingresar a la actividad de sorteo</button>
+      <button class="btn ghost" id="b-consultar">Ver mi registro</button>
       <span class="note err" id="ins-err"></span>
     </div>
+    <details style="margin-top:16px"><summary class="sum">Rúbrica con la que vas a ser evaluado</summary><div id="rub-e" class="bars wide" style="margin-top:12px"></div></details>
   </div>
 
   <div id="sorteo" class="hidden">
     <div class="panel">
-      <div class="row"><h2 id="sorteo-tit">2. Tus dos tarjetas</h2><span class="sp"></span><span class="note" id="sorteo-meta"></span></div>
-      <p class="note" id="sorteo-txt">Leé las dos situaciones con atención. Elegí la que puedas modelizar con más solidez: la elección es definitiva.</p>
+      <div class="row"><h2 id="sorteo-tit">2. Tu tarjeta</h2><span class="sp"></span><span class="note" id="sorteo-meta"></span></div>
+      <p id="sorteo-txt" style="margin-top:6px"></p>
       <div class="grid2" id="par" style="margin-top:14px"></div>
+      <div class="row" id="sorteo-acc" style="margin-top:16px"></div>
     </div>
   </div>
 
   <div id="prep" class="hidden">
     <div class="panel">
-      <div class="row"><h2>3. Preparación de la defensa</h2><span class="sp"></span><button class="btn ghost sm" id="b-comprobante">Descargar comprobante</button></div>
+      <div class="row"><h2>3. Preparación</h2><span class="sp"></span><button class="btn ghost sm" id="b-comprobante">Descargar comprobante</button></div>
+      <div id="horario" class="banner"></div>
       <div class="grid2" style="margin-top:16px">
-        <div id="prep-card"></div>
         <div>
-          <h3 style="margin-bottom:12px">Preguntas guía del tribunal</h3>
+          <div id="prep-card"></div>
+          <h3 style="margin:18px 0 8px">Resultados de aprendizaje evaluados</h3><ul id="prep-res" class="chk"></ul>
+          <h3 style="margin:18px 0 8px">Consigna de desarrollo</h3>
+          <p>Prepará una exposición del tema que presente la situación, el modelo físico adoptado con sus hipótesis y simplificaciones, las ecuaciones que lo describen, el resultado y su interpretación física, y los límites de validez del modelo.</p>
+          <h3 style="margin:18px 0 8px">Recursos permitidos</h3>
+          <p>Para la preparación: bibliografía, apuntes, simuladores y herramientas digitales, incluida IA generativa. En el examen explicás y defendés personalmente tu trabajo, sin sustituir el razonamiento propio por material preparado.</p>
+          <p class="note">Consigna y recursos comunes a todas las tarjetas del banco.</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:6px">Preguntas probables del tribunal</h3>
+          <p class="note" style="margin-bottom:12px">Orientan tu preparación y no limitan las preguntas complementarias del coloquio.</p>
           <ol class="pg" id="prep-pg"></ol>
-          <div class="integ" style="margin-top:16px"><b style="font-weight:500">Pregunta integradora.</b> Además de las preguntas guía, el tribunal te va a hacer al menos una pregunta de un eje distinto al de tu tarjeta. Repasá cómo se vincula tu situación con el resto del programa.</div>
+          <div class="integ" style="margin-top:16px"><b style="font-weight:500">En el coloquio</b> el tribunal formula al menos una pregunta conceptual y otra de integración o de modificación de condiciones. Repasá cómo se vincula tu situación con el resto del programa. Se evalúa el dominio disciplinar, no la habilidad para dar una clase.</div>
         </div>
       </div>
     </div>
@@ -194,11 +313,12 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       <p class="note">La inteligencia artificial se usa para encontrar lo que todavía no sabés explicar, no para que responda por vos. En la mesa exponés sin apoyo.</p>
       <ol class="steps" style="margin-top:16px" id="instructivo"></ol>
       <div id="nb-link" class="banner hidden"></div>
+      <div id="consultas" class="banner hidden"></div>
     </div>
 
     <div class="grid2">
       <div class="prompt"><div class="bar"><b>Prompt A · NotebookLM</b><span class="note">evaluar tu grabación</span><span class="sp"></span><button class="btn ghost sm" data-copy="pA">Copiar</button></div><pre id="pA"></pre></div>
-      <div class="prompt"><div class="bar"><b>Prompt B · ChatGPT modo voz</b><span class="note">simular la entrevista</span><span class="sp"></span><button class="btn ghost sm" data-copy="pB">Copiar</button></div><pre id="pB"></pre></div>
+      <div class="prompt"><div class="bar"><b>Prompt B · ChatGPT modo voz</b><span class="note">simular el coloquio</span><span class="sp"></span><button class="btn ghost sm" data-copy="pB">Copiar</button></div><pre id="pB"></pre></div>
     </div>
     <div class="prompt" style="margin-top:18px"><div class="bar"><b>Fuente para NotebookLM · texto de tu tarjeta</b><span class="sp"></span><button class="btn ghost sm" data-copy="pF">Copiar</button></div><pre id="pF"></pre></div>
   </div>
@@ -208,7 +328,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <section id="v-tribunal" class="view hidden">
   <div class="hero">
     <h1>Tribunal examinador</h1>
-    <p class="lead">Cada profesor del tribunal califica con la rúbrica institucional. El sistema consolida los puntajes, propone la nota y, una vez asentada, la registra en la Ficha Individual FI-F1-01 y en el acta de la mesa.</p>
+    <p class="lead">La cátedra accede al registro del sorteo antes de la mesa. Cada profesor califica con la rúbrica; el sistema consolida los puntajes, propone la nota y, una vez asentada, la registra en la Ficha Individual FI-F1-01 y en el acta.</p>
   </div>
   <div class="panel">
     <div class="fields">
@@ -217,47 +337,62 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     </div>
     <p class="note" id="t-mesa-info" style="margin-top:10px"></p>
     <details style="margin-top:12px" id="d-mesa">
-      <summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">Crear una mesa nueva</summary>
+      <summary class="sum">Crear una mesa nueva</summary>
       <div class="fields" style="margin-top:10px">
-        <div><label for="m-fecha">Fecha</label><input id="m-fecha" type="date"></div>
-        <div><label for="m-hora">Hora</label><input id="m-hora" type="time" value="08:00"></div>
+        <div><label for="m-fecha">Fecha del examen</label><input id="m-fecha" type="date"></div>
+        <div><label for="m-hora">Hora de inicio</label><input id="m-hora" type="time" value="08:00"></div>
         <div><label for="m-llamado">Turno y llamado</label><input id="m-llamado" placeholder="Febrero-marzo 2027 · 1.er llamado"></div>
         <div><label for="m-aula">Aula</label><input id="m-aula"></div>
         <div><label for="m-aprob">Nota mínima de aprobación</label><input id="m-aprob" type="number" min="1" max="10" value="6"></div>
+        <div><label for="m-vhoras">Ventana de sorteo (horas)</label><input id="m-vhoras" type="number" min="1" max="72" value="12"></div>
       </div>
+      <p class="note" style="margin-top:8px">La ventana de sorteo abre 72 horas antes del inicio del examen y dura las horas indicadas.</p>
       <div class="fields" style="margin-top:12px">
         <div style="grid-column:1/-1"><label for="m-trib">Tribunal: un profesor por línea, el primero preside (mínimo 2, habitual 3 a 5)</label><textarea id="m-trib"></textarea></div>
         <div style="grid-column:1/-1"><label for="m-nb">Enlace al cuaderno de NotebookLM de la cátedra (opcional)</label><input id="m-nb" type="url" placeholder="https://notebooklm.google.com/…"></div>
+        <div style="grid-column:1/-1"><label for="m-cons">Canal de consultas antes del examen (opcional)</label><input id="m-cons" placeholder="Aula virtual de la cátedra, foro de consultas"></div>
       </div>
       <div class="row" style="margin-top:12px"><button class="btn" id="b-mesa">Crear mesa</button><span class="note err" id="mesa-err"></span></div>
     </details>
   </div>
 
   <div class="panel">
-    <div class="row"><h2>Inscriptos</h2><span class="sp"></span><span class="note" id="t-count"></span></div>
+    <div class="row"><h2>Registro del sorteo e inscriptos</h2><span class="sp"></span><span class="note" id="t-count"></span></div>
     <div class="scroll" style="margin-top:10px">
-      <table class="stack" id="t-lista"><thead><tr><th>Legajo</th><th>Estudiante</th><th>Tarjetas extraídas</th><th>Defiende</th><th>Estado</th></tr></thead><tbody></tbody></table>
+      <table class="stack" id="t-lista"><thead><tr><th>Horario</th><th>Legajo</th><th>Estudiante</th><th>Tarjetas asignadas</th><th>Tema definitivo</th><th>Estado</th></tr></thead><tbody></tbody></table>
     </div>
   </div>
 
   <div id="eval" class="hidden">
     <div class="panel">
       <div class="row"><h2 id="e-tit"></h2><span class="sp"></span><span class="note" id="e-meta"></span></div>
+      <div id="e-adec" class="banner hidden"></div>
       <div class="grid2" style="margin-top:16px">
         <div id="e-card"></div>
         <div>
-          <h3 style="margin-bottom:12px">Preguntas guía</h3>
+          <h3 style="margin-bottom:12px">Preguntas probables</h3>
           <ol class="pg" id="e-pg"></ol>
           <div class="integ" style="margin-top:16px" id="e-int"></div>
-          <p class="note" style="margin-top:12px" id="e-otra"></p>
         </div>
       </div>
+      <details style="margin-top:18px"><summary class="sum">Registro de operaciones del sorteo</summary>
+        <div class="scroll"><table class="stack" id="e-log" style="margin-top:8px"></table></div>
+        <div id="e-cont" style="margin-top:14px"></div>
+      </details>
     </div>
 
     <div class="panel">
-      <div class="row"><h2>Rúbrica institucional</h2><span class="sp"></span><span class="note" id="e-quien"></span></div>
-      <p class="note">Seleccioná un nivel por criterio. Puntajes de referencia: Excelente, Adecuado, Insuficiente.</p>
+      <div class="row"><h2>Rúbrica</h2><span class="sp"></span><span class="note" id="e-quien"></span></div>
+      <p class="note">Calificá cada criterio de 1 a 10. El total es el promedio ponderado por el peso de cada criterio. Indicadores de referencia: los define la cátedra.</p>
       <div class="rub" id="e-rub" style="margin-top:14px"></div>
+      <div class="cols2" style="margin-top:16px">
+        <div><h3 style="margin-bottom:8px">Preguntas formuladas</h3>
+          <label class="ck"><input type="checkbox" id="e-q1"> Al menos una pregunta conceptual</label>
+          <label class="ck"><input type="checkbox" id="e-q2"> Al menos una de integración o de modificación de condiciones</label></div>
+        <div><h3 style="margin-bottom:8px">Errores conceptuales críticos</h3>
+          <label class="ck"><input type="checkbox" id="e-crit"> Se detectó un error conceptual crítico</label>
+          <input id="e-crit-t" placeholder="Describí el error" style="margin-top:6px"></div>
+      </div>
       <div style="margin-top:14px"><label for="e-obs">Observaciones del profesor</label><textarea id="e-obs"></textarea></div>
       <div class="row" style="margin-top:14px">
         <div class="kpis"><div><span>Mi puntaje</span><b class="total" id="e-mi">–</b></div></div>
@@ -276,7 +411,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
         </div>
         <span class="sp"></span>
         <div style="width:130px"><label for="e-nota">Nota definitiva</label><input id="e-nota" type="number" min="1" max="10" step="1"></div>
-        <label style="display:flex;gap:8px;align-items:center;min-height:44px;margin:0;color:var(--ink)"><input type="checkbox" id="e-aus" style="width:20px;min-height:20px"> Ausente</label>
+        <label class="ck" style="min-height:44px"><input type="checkbox" id="e-aus"> Ausente</label>
       </div>
       <p class="note" id="e-aviso" style="margin-top:10px"></p>
       <div class="row" style="margin-top:12px">
@@ -293,8 +428,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <!-- ═════════ ACTA ═════════ -->
 <section id="v-acta" class="view hidden">
   <div class="hero">
-    <h1>Acta de examen oral</h1>
-    <p class="lead">Registro de la mesa con las tarjetas extraídas, la tarjeta defendida y la calificación asentada de cada estudiante. Se descarga para imprimir y firmar, y en CSV para la carga en el sistema de gestión académica.</p>
+    <h1>Acta de examen final</h1>
+    <p class="lead">Registro de la mesa con horario individual, tarjetas asignadas, tema definitivo y calificación asentada de cada estudiante. Se descarga para imprimir y firmar, y en CSV para la carga en el sistema de gestión académica.</p>
   </div>
   <div class="panel">
     <div class="row">
@@ -311,12 +446,12 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </main>
 
 <dialog id="dlg">
-  <h2 style="font-size:22px">¿Confirmás tu elección?</h2>
+  <h2 style="font-size:22px" id="dlg-h">¿Confirmás tu tema definitivo?</h2>
   <p id="dlg-txt" style="margin-top:12px"></p>
-  <p class="note">La elección queda registrada con fecha y hora y no se puede modificar.</p>
+  <p class="note" id="dlg-note">La elección queda registrada con fecha y hora y es irrevocable, salvo incidencia técnica documentada.</p>
   <div class="row" style="margin-top:18px;justify-content:flex-end">
     <button class="btn ghost" id="dlg-no">Volver</button>
-    <button class="btn acc" id="dlg-si">Confirmar elección</button>
+    <button class="btn acc" id="dlg-si">Confirmar</button>
   </div>
 </dialog>
 
@@ -327,35 +462,42 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const CARD=Object.fromEntries(TARJETAS.map(t=>[t.id,t]));
-const PTS={conceptual:{E:4,A:3,I:1},modelizacion:{E:3,A:2,I:.5},integracion:{E:2,A:1,I:0},comunicacion:{E:1,A:.5,I:0}};
-const NIV={E:"Excelente",A:"Adecuado",I:"Insuficiente"};
-const CRITN=Object.fromEntries(RUBRICA.map(c=>[c.id,c.criterio]));
+const RUB=[
+  {id:"conceptual",criterio:"Comprensión conceptual",peso:30,ind:"Explica y fundamenta correctamente los principios y leyes físicas involucrados."},
+  {id:"integracion",criterio:"Integración de contenidos",peso:25,ind:"Relaciona la situación con distintas unidades del programa."},
+  {id:"aplicacion",criterio:"Aplicación de principios",peso:25,ind:"Modeliza la situación: identifica variables, hipótesis y simplificaciones, y plantea las ecuaciones pertinentes."},
+  {id:"argumentacion",criterio:"Argumentación y defensa",peso:20,ind:"Sostiene su planteo con fundamentos ante las preguntas del tribunal, con lenguaje técnico adecuado."}];
+const QLAB={conceptual:"Comprensión conceptual",modelizacion:"Aplicación de principios",integracion:"Integración de contenidos",comunicacion:"Argumentación y defensa"};
 const LETRAS=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez"];
-const dark=()=>matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light"||document.documentElement.dataset.theme==="dark";
+const MIN=60e3,H=3600e3;
+const dark=()=>document.documentElement.dataset.theme==="dark"||document.documentElement.dataset.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches;
 const famColor=t=>{const f=FAMILIAS[EJES[t.eje].familia];return dark()?f.oscuro:f.claro};
 const ejeTxt=t=>t.eje==="T"?"Transversal · integra ejes "+(t.integra||[]).join(", "):"Eje "+t.eje+" · "+EJES[t.eje].nombre;
 const fmt=n=>(Math.round(n*100)/100).toLocaleString("es-AR");
-const fdt=iso=>{if(!iso)return"";const d=new Date(iso);return d.toLocaleString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})};
+const fdt=x=>{if(!x)return"";return new Date(x).toLocaleString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})};
+const fh=d=>d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false});
 const fecha=m=>new Date(m.fecha+"T"+(m.hora||"08:00")+":00");
-const cierre=m=>new Date(fecha(m).getTime()-72*3600e3);
+const apertura=m=>new Date(fecha(m).getTime()-72*H);
+const cierreV=m=>new Date(apertura(m).getTime()+(+m.vhoras||12)*H);
 const fLarga=m=>fecha(m).toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · "+(m.hora||"")+" h";
 const safe=s=>String(s).replace(/[^A-Za-z0-9-]/g,"");
 const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+let simOff=0;const now=()=>new Date(Date.now()+simOff);const stamp=()=>now().toISOString();
 let toastT;const toast=m=>{let el=$(".toast");if(!el){el=document.createElement("div");el.className="toast";document.body.append(el)}el.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),3500)};
+const OPS={asignacion1:"Asignación aleatoria de la primera tarjeta",segunda:"Solicitud y asignación de una segunda tarjeta",confirmacion:"Confirmación del tema definitivo",anulacion:"Anulación por incidencia técnica documentada",adecuacion:"Solicitud de adecuaciones razonables"};
 
 /* ───────── almacenamiento: base compartida o modo local ───────── */
 const COLS=["mesas","inscripciones","evaluaciones"];
-const cache={mesas:{},inscripciones:{},evaluaciones:{}};
+let cache={mesas:{},inscripciones:{},evaluaciones:{}};
 let db=null,mode="connecting";
-const LSK="fisica1-mesa-oral-v1";
+const LSK="fisica1-mesa-oral-v2";
 const lsLoad=()=>{try{return JSON.parse(localStorage.getItem(LSK)||"null")}catch(e){return null}};
 const lsSave=()=>{try{localStorage.setItem(LSK,JSON.stringify(cache))}catch(e){}};
 async function put(col,id,obj){
   if(mode==="db"){
     try{await db.doc(col+"/"+id).set(obj);cache[col][id]=obj}
     catch(e){const snap=JSON.parse(JSON.stringify(cache));mode="fallback";goLocal("Esta cuenta no tiene permiso para guardar en la base compartida. Los datos quedan en este navegador.");COLS.forEach(c=>cache[c]={...snap[c],...cache[c]});cache[col][id]=obj;lsSave();toast("Sin permiso de escritura en la base compartida: se continúa en modo demostración local.")}
-  }
-  else{cache[col][id]=obj;lsSave()}
+  }else{cache[col][id]=obj;lsSave()}
   render();
 }
 async function getFresh(col,id){
@@ -366,10 +508,12 @@ function seedLocal(){
   const d=new Date();d.setDate(d.getDate()+20);
   const f=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   const id="M-"+f.replace(/-/g,"")+"-0800";
-  cache.mesas[id]={id,fecha:f,hora:"08:00",llamado:"Mesa de ejemplo",aula:"Aula 12",aprob:6,
-    tribunal:["Profesor titular","Profesor asociado","Profesor adjunto"],notebook:"",creada:new Date().toISOString(),ejemplo:true};
-  const ej=[["1001","Ejemplo","Estudiante A","T-07","T-22","T-07"],["1002","Ejemplo","Estudiante B","T-13","T-48","T-48"]];
-  ej.forEach(([leg,ap,no,a,b,el])=>{const iid=id+"__"+leg;cache.inscripciones[iid]={id:iid,mesa:id,legajo:leg,apellido:ap,nombre:no,dni:"",correo:"",tarjetas:[a,b],elegida:el,sorteo:new Date().toISOString(),eleccion:new Date().toISOString(),ejemplo:true}});
+  cache.mesas[id]={id,fecha:f,hora:"08:00",vhoras:12,llamado:"Mesa de ejemplo",aula:"Aula 12",aprob:6,
+    tribunal:["Profesor titular","Profesor asociado","Profesor adjunto"],notebook:"",consultas:"",creada:new Date().toISOString(),ejemplo:true};
+  const t0=new Date().toISOString();
+  [["1001","Ejemplo","Estudiante A",["T-07"],"T-07"],["1002","Ejemplo","Estudiante B",["T-13","T-48"],"T-48"]].forEach(([leg,ap,no,ts,el])=>{
+    const iid=id+"__"+leg;const log=[{t:t0,op:"asignacion1",det:ts[0]}];if(ts[1])log.push({t:t0,op:"segunda",det:ts[1]});log.push({t:t0,op:"confirmacion",det:el});
+    cache.inscripciones[iid]={id:iid,mesa:id,legajo:leg,apellido:ap,nombre:no,dni:"",correo:"",adecuacion:"",tarjetas:ts,elegida:el,confirmada:t0,log,ejemplo:true}});
   lsSave();
 }
 function goLocal(why){
@@ -377,7 +521,7 @@ function goLocal(why){
   mode="local";db=null;
   const s=lsLoad();if(s)COLS.forEach(c=>cache[c]=s[c]||{});
   if(!Object.keys(cache.mesas).length)seedLocal();
-  $("#modo").textContent="Modo demostración local";
+  $("#modo").textContent=window.claude?"Modo demostración local":"Datos en este navegador";
   $("#modo").title=why||"Los datos quedan guardados solo en este navegador.";
   render();
 }
@@ -385,88 +529,133 @@ async function boot(){
   const timer=setTimeout(()=>goLocal("No se pudo conectar con la base compartida. Los datos quedan en este navegador."),10000);
   let d=null;
   try{d=await window.claude?.use?.("db")}catch(e){}
-  if(!d||mode==="local"){clearTimeout(timer);goLocal(window.claude?undefined:"Versión estática: inscripciones y calificaciones quedan guardadas en este navegador.");if(!window.claude)$("#modo").textContent="Datos en este navegador";return}
-  db=d;let first=0;
+  if(!d||mode==="local"){clearTimeout(timer);goLocal(window.claude?undefined:"Versión estática: los registros quedan guardados en este navegador.");return}
+  db=d;
   COLS.forEach(c=>{
     db.collection(c).onSnapshot(snap=>{
       clearTimeout(timer);
       if(mode!=="db"&&mode!=="connecting")return;
       mode="db";
-      $("#modo").textContent="Base compartida";$("#modo").title="Inscripciones y calificaciones guardadas en la base compartida del sistema.";
-      const o={};snap.docs.forEach(x=>{const v=x.data();o[v.id||x.id]=v});cache[c]=o;
-      if(++first>=COLS.length||first>3)render();else render();
-    },err=>{clearTimeout(timer);goLocal("La base compartida no respondió: "+(err?.message||"")+". Los datos quedan en este navegador.")});
+      $("#modo").textContent="Base compartida";$("#modo").title="Registros guardados en la base compartida del sistema.";
+      const o={};snap.docs.forEach(x=>{const v=x.data();o[v.id||x.id]=v});cache[c]=o;render();
+    },err=>{clearTimeout(timer);goLocal("La base compartida no respondió. Los datos quedan en este navegador.")});
   });
 }
 
 /* ───────── navegación ───────── */
-const VIEWS=["estudiante","tribunal","acta"];
+const VIEWS=["protocolo","banco","estudiante","tribunal","acta"];
 function route(){
-  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"estudiante";
-  VIEWS.forEach(x=>{$("#v-"+x).classList.toggle("hidden",x!==v)});
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"protocolo";
+  VIEWS.forEach(x=>$("#v-"+x).classList.toggle("hidden",x!==v));
   document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
 }
-addEventListener("hashchange",route);
+addEventListener("hashchange",()=>{route();scrollTo(0,0)});
+document.querySelector(".secnav").addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:"smooth"})});
 
-/* ───────── render de tarjeta ───────── */
+/* ───────── piezas comunes ───────── */
+const ESC=[["Sorteo","72 h antes, en ventana horaria"],["Tema definitivo","aceptar o pedir una segunda"],["Preparación","autónoma, con IA permitida"],["Exposición y coloquio","5 + 5 minutos"],["Registro","rúbrica, ficha y acta"]];
+function escala(sel,paso){$(sel).innerHTML=ESC.map(([b,s],i)=>`<div class="tick ${i===paso?"on":i<paso?"done":""}"><b>${b}</b><span>${s}</span></div>`).join("")}
+function rubBars(){return RUB.map(r=>`<div class="bar-r"><div class="bl"><b>${r.criterio}</b><span>${r.ind}</span></div><div class="bt"><i style="width:${r.peso/30*100}%"></i></div><b class="bv">${r.peso} %</b></div>`).join("")}
 function cardHTML(t,opts={}){
   return `<article class="card ${opts.cls||""}" style="--f:${famColor(t)}">
     <div class="band"><span class="cod">${esc(t.id)}</span><span class="eje">${esc(ejeTxt(t))}</span></div>
     <div class="body"><h3>${esc(t.titulo)}</h3><p class="sit">${esc(t.situacion)}</p>
-    <div class="temas">${t.temas.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>
+    <div class="temas">${t.temas.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${opts.extra||""}</div>
     ${opts.btn?`<div class="act">${opts.btn}</div>`:""}</article>`;
 }
-const pgHTML=t=>t.preguntas.map(p=>`<li><div><span class="crit">${esc(CRITN[p.c]||p.c)}</span>${esc(p.t)}</div></li>`).join("");
+const pgHTML=t=>t.preguntas.map(p=>`<li><div><span class="crit">${esc(QLAB[p.c]||p.c)}</span>${esc(p.t)}</div></li>`).join("");
+function horarios(m){
+  const ins=Object.values(cache.inscripciones).filter(i=>i.mesa===m.id).sort((a,b)=>(a.apellido+a.nombre+a.legajo).localeCompare(b.apellido+b.nombre+b.legajo,"es"));
+  const o={},t0=fecha(m).getTime();
+  ins.forEach((i,k)=>{const ini=new Date(t0+k*12*MIN+Math.floor(k/10)*15*MIN);o[i.id]={ini,fin:new Date(ini.getTime()+12*MIN),bloque:Math.floor(k/5)+1,orden:k+1}});
+  return o;
+}
+
+/* ───────── PROTOCOLO y BANCO (estáticos) ───────── */
+function renderProtocolo(){
+  escala("#escala-p",-1);
+  const cnt={};TARJETAS.forEach(t=>cnt[t.eje]=(cnt[t.eje]||0)+1);
+  $("#nb-tarj").textContent=TARJETAS.length;
+  $("#ejes-bars").innerHTML=ORDEN_EJES.map(k=>{const f=FAMILIAS[EJES[k].familia];return`<div class="bar-r sm"><div class="bl"><b>${k==="T"?"Transversales":"Eje "+k}</b><span>${EJES[k].nombre}</span></div><div class="bt"><i style="width:${cnt[k]/13*100}%;background:${dark()?f.oscuro:f.claro}"></i></div><b class="bv">${cnt[k]}</b></div>`}).join("");
+  const T=[["Exposición del tema seleccionado",5],["Coloquio: fundamentos y transferencia",5],["Registro y deliberación",2]];
+  $("#tiempos").innerHTML=`<div class="tlbar">${T.map(([n,m],k)=>`<div style="flex:${m}" class="seg s${k}"><b>${m} min</b><span>${n}</span></div>`).join("")}</div><p class="note">Tiempo orientativo por estudiante: 12 minutos.</p>`;
+  $("#rub-p").innerHTML=rubBars();$("#rub-e").innerHTML=rubBars();
+  let h=`<div class="orgbar">`;for(let b=1;b<=4;b++){h+=`<div class="blk" style="flex:60"><b>Bloque ${b}</b><span>5 estudiantes · 60 min</span><div class="dots">${"<i></i>".repeat(5)}</div></div>`;if(b===2)h+=`<div class="brk" style="flex:15"><b>15</b><span>min</span></div>`}
+  h+=`</div><div class="orgax">${[["8:00",0],["10:00",47.1],["10:15",52.9],["12:15",100]].map(([t,x])=>`<span style="left:${x}%">${t}</span>`).join("")}</div>`;
+  $("#org").innerHTML=h;
+  const G=[["Publicación previa","Del banco o, como mínimo, de su alcance temático, criterios y ejemplos; equivalencia de dificultad entre tarjetas.","#banco","Ver el banco publicado"],
+    ["Contingencias técnicas","Procedimiento documentado ante caída del campus, duplicación de tarjetas o falta de conectividad; sorteo alternativo supervisado y trazable.","#tribunal","El tribunal anula y rehabilita con motivo registrado"],
+    ["Adecuaciones y consultas","Adecuaciones razonables para estudiantes que las requieran y canales de consulta antes del examen.","#estudiante","El estudiante las solicita al ingresar"],
+    ["Registro y revisión","Registro de resultados, observaciones del tribunal y vías de revisión conforme a la normativa vigente.","#acta","Ficha individual y acta de la mesa"]];
+  $("#garantias").innerHTML=G.map(([t,x,l,lt])=>`<div class="gar"><h3>${t}</h3><p>${x}</p><a href="${l}">${lt}</a></div>`).join("");
+}
+let filtro="todas";
+function renderBanco(){
+  $("#filtros").innerHTML=["todas",...ORDEN_EJES].map(k=>`<button class="fb" aria-pressed="${filtro===k}" data-f="${k}">${k==="todas"?"Todas":k==="T"?"Transversales":"Eje "+k}</button>`).join("");
+  $("#bgrid").innerHTML=TARJETAS.filter(t=>filtro==="todas"||t.eje===filtro).map(t=>cardHTML(t,{extra:`<ul class="chk sm">${t.resultados.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`})).join("");
+}
+$("#filtros").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filtro=b.dataset.f;renderBanco()});
 
 /* ───────── ESTUDIANTE ───────── */
 let insActual=null;
 const mesasOrden=()=>Object.values(cache.mesas).sort((a,b)=>fecha(a)-fecha(b));
-function fillMesaSelect(sel,{soloAbiertas=false}={}){
+function fillMesaSelect(sel){
   const cur=sel.value;const ms=mesasOrden();
-  sel.innerHTML=ms.length?ms.map(m=>{const ab=new Date()<cierre(m);return `<option value="${esc(m.id)}">${esc(fecha(m).toLocaleDateString("es-AR"))} · ${esc(m.llamado||"Mesa")}${soloAbiertas&&!ab?" (inscripción cerrada)":""}</option>`}).join(""):`<option value="">No hay mesas cargadas</option>`;
+  sel.innerHTML=ms.length?ms.map(m=>`<option value="${esc(m.id)}">${esc(fecha(m).toLocaleDateString("es-AR"))} · ${esc(m.llamado||"Mesa")}</option>`).join(""):`<option value="">No hay mesas cargadas</option>`;
   if(ms.some(m=>m.id===cur))sel.value=cur;
 }
-function escala(paso){
-  const S=[["Inscripción y sorteo","dos tarjetas de ejes distintos"],["Elección","una tarjeta, fija"],["Preparación","preguntas guía e IA"],["Mesa oral","exposición y entrevista"],["Calificación","rúbrica, ficha y acta"]];
-  $("#escala").innerHTML=S.map(([b,s],i)=>`<div class="tick ${i===paso?"on":i<paso?"done":""}"><b>${b}</b><span>${s}</span></div>`).join("");
-}
+function estadoVentana(m){const n=now();return n<apertura(m)?"antes":n<cierreV(m)?"abierta":"cerrada"}
+function renderSim(){$("#simbar").classList.toggle("hidden",!simOff);if(simOff)$("#simtxt").textContent="Reloj de demostración: "+fdt(now())+". Los registros quedan marcados como simulados."}
 function renderEstudiante(){
-  fillMesaSelect($("#f-mesa"),{soloAbiertas:true});
+  fillMesaSelect($("#f-mesa"));
   const m=cache.mesas[$("#f-mesa").value];
-  $("#mesa-info").innerHTML=m?`${esc(fLarga(m))}${m.aula?" · "+esc(m.aula):""}. Inscripción y sorteo hasta el ${esc(fdt(cierre(m).toISOString()))} (72 horas antes del examen).`:"";
+  if(m){
+    const st=estadoVentana(m);
+    $("#ventana").innerHTML=`<span>Examen: <b>${esc(fLarga(m))}</b>${m.aula?" · "+esc(m.aula):""}. Ventana de sorteo: del ${esc(fdt(apertura(m)))} al ${esc(fdt(cierreV(m)))}.</span><span class="pill ${st==="abierta"?"ok":"bad"}">${st==="abierta"?"Habilitada":st==="antes"?"Todavía no habilitada":"Cerrada"}</span>${st!=="abierta"?`<button class="btn ghost sm" id="b-sim">Simular apertura de la ventana</button>`:""}`;
+  }else $("#ventana").textContent="No hay mesas cargadas.";
   if(insActual){const fresh=cache.inscripciones[insActual.id];if(fresh)insActual=fresh}
-  const i=insActual;
-  $("#sorteo").classList.toggle("hidden",!i);
+  const i=insActual;const tiene=i&&i.tarjetas?.length;
+  $("#sorteo").classList.toggle("hidden",!tiene);
   $("#prep").classList.toggle("hidden",!(i&&i.elegida));
-  if(!i){escala(0);return}
-  escala(i.elegida?(i.cierre?4:2):1);
-  const [a,b]=i.tarjetas.map(x=>CARD[x]);
-  $("#sorteo-meta").textContent="Sorteo: "+fdt(i.sorteo)+(i.eleccion?" · Elección: "+fdt(i.eleccion):"");
-  $("#sorteo-tit").textContent=i.elegida?"2. Tarjetas extraídas":"2. Tus dos tarjetas";
-  $("#sorteo-txt").textContent=i.elegida?`Elegiste ${i.elegida}. La elección quedó registrada y es definitiva.`:"Leé las dos situaciones con atención. Elegí la que puedas modelizar con más solidez: la elección es definitiva.";
-  $("#par").innerHTML=[a,b].map(t=>cardHTML(t,{cls:"flip "+(i.elegida?(i.elegida===t.id?"chosen":"dim"):""),btn:i.elegida?(i.elegida===t.id?`<span class="pill acc">Tarjeta elegida</span>`:""):`<button class="btn" data-elegir="${esc(t.id)}">Elegir ${esc(t.id)}</button>`})).join("");
+  if(!tiene){escala("#escala",0);return}
+  escala("#escala",i.elegida?(i.cierre?4:2):1);
+  const ts=i.tarjetas.map(x=>CARD[x]);
+  $("#sorteo-meta").textContent=i.log.filter(l=>l.op!=="adecuacion").map(l=>({asignacion1:"1.ª asignación",segunda:"2.ª asignación",confirmacion:"Confirmación",anulacion:"Anulación"}[l.op])+" "+fdt(l.t)).join(" · ");
+  let txt,acc="";
+  if(i.elegida){$("#sorteo-tit").textContent="2. Tema definitivo";txt=`Confirmaste ${i.elegida} como tema definitivo. La elección quedó registrada y es irrevocable, salvo incidencia técnica documentada.`}
+  else if(ts.length===1){$("#sorteo-tit").textContent="2. Tu tarjeta asignada";txt="Podés aceptar esta tarjeta como tema definitivo o solicitar una segunda tarjeta distinta. Si pedís la segunda, vas a elegir una de las dos.";
+    acc=`<button class="btn acc" data-elegir="${esc(ts[0].id)}">Aceptar ${esc(ts[0].id)} como tema definitivo</button><button class="btn ghost" id="b-segunda">Solicitar una segunda tarjeta</button>`}
+  else{$("#sorteo-tit").textContent="2. Tus dos tarjetas";txt="Leé las dos situaciones y confirmá una sola como tema definitivo."}
+  $("#sorteo-txt").textContent=txt;$("#sorteo-acc").innerHTML=acc;
+  $("#par").innerHTML=ts.map(t=>cardHTML(t,{cls:"flip "+(i.elegida?(i.elegida===t.id?"chosen":"dim"):""),btn:i.elegida?(i.elegida===t.id?`<span class="pill acc">Tema definitivo</span>`:""):ts.length===2?`<button class="btn" data-elegir="${esc(t.id)}">Elegir ${esc(t.id)}</button>`:""})).join("");
   if(i.elegida)renderPrep(i);
 }
 function renderPrep(i){
   const t=CARD[i.elegida],m=cache.mesas[i.mesa];
+  const hr=horarios(m)[i.id];
+  $("#horario").innerHTML=`<span>Horario individual provisorio: <b>${esc(fh(hr.ini))} a ${esc(fh(hr.fin))} h</b> · bloque ${hr.bloque} · ${esc(fLarga(m))}${m.aula?" · "+esc(m.aula):""}. El horario definitivo se publica al cierre de la ventana de sorteo.</span>`;
   $("#prep-card").innerHTML=cardHTML(t);
+  $("#prep-res").innerHTML=t.resultados.map(r=>`<li>${esc(r)}</li>`).join("");
   $("#prep-pg").innerHTML=pgHTML(t);
   const otros=t.eje==="T"?"de otros ejes del programa":"de un eje distinto de "+EJES[t.eje].nombre;
   $("#instructivo").innerHTML=[
     ["Leé la situación y modelizala.","Identificá el sistema, las magnitudes, las leyes que intervienen y las hipótesis simplificatorias. Anotá qué dejarías afuera del modelo y por qué."],
-    ["Armá tu exposición inicial.","Ordenala así: situación, modelo, hipótesis, ecuaciones, resultado y su interpretación física. Explicá con tus palabras; no memorices un texto."],
-    ["Respondé por escrito las preguntas guía.","Con esquemas, diagramas de cuerpo libre, ecuaciones y unidades verificadas. Marcá las que te cuesta justificar."],
-    ["Grabate con la webcam.","Usá la cámara de la computadora o del celular. Exponé y respondé en voz alta las preguntas guía como si estuvieras frente al tribunal, mostrando la hoja o el pizarrón cuando plantees ecuaciones."],
+    ["Armá tu exposición de 5 minutos.","Ordenala así: situación, modelo, hipótesis, ecuaciones, resultado e interpretación física. Explicá con tus palabras; no memorices un texto."],
+    ["Respondé por escrito las preguntas probables.","Con esquemas, diagramas de cuerpo libre, ecuaciones y unidades verificadas. Marcá las que te cuesta justificar."],
+    ["Grabate con la webcam.","Usá la cámara de la computadora o del celular. Exponé y respondé en voz alta como si estuvieras frente al tribunal, mostrando la hoja o el pizarrón cuando plantees ecuaciones."],
     ["Pedile a NotebookLM que evalúe tu grabación.","Creá un cuaderno, cargá como fuentes el texto de tu tarjeta (abajo), tus apuntes de la cátedra y el audio de la grabación. Si el video no se acepta, subí el audio o la transcripción. Pegá el prompt A en el chat del cuaderno."],
-    ["Simulá la entrevista con ChatGPT en modo voz.","Pegá el prompt B, activá el modo voz y respondé hablando. La IA repregunta como el tribunal y al final te devuelve el nivel estimado por criterio de la rúbrica."],
+    ["Simulá el coloquio con ChatGPT en modo voz.","Pegá el prompt B, activá el modo voz y respondé hablando. La IA repregunta como el tribunal y al final te devuelve una calificación estimada por criterio de la rúbrica."],
     ["Corregí y volvé a grabar.","Trabajá sobre lo que te marcaron y repetí la grabación hasta que puedas defender cada hipótesis sin leer."],
-    ["Prepará la pregunta integradora.","Repasá cómo se vincula tu situación con contenidos "+otros+". El tribunal no te la anticipa."]
+    ["Prepará la integración.","Repasá cómo se vincula tu situación con contenidos "+otros+" y qué pasa si cambian las condiciones del problema."]
   ].map(([b,s])=>`<li><b>${esc(b)}</b> ${esc(s)}</li>`).join("");
   const nb=m&&/^https:\/\//.test(m.notebook||"")?m.notebook:"";
   $("#nb-link").classList.toggle("hidden",!nb);
   if(nb)$("#nb-link").innerHTML=`La cátedra publicó un cuaderno de NotebookLM con el material de estudio. <a href="${esc(nb)}" target="_blank" rel="noopener">Abrir el cuaderno de la cátedra</a>. Podés hacer una copia y sumarle tu grabación.`;
+  $("#consultas").classList.toggle("hidden",!m.consultas);
+  if(m.consultas)$("#consultas").textContent="Consultas antes del examen: "+m.consultas;
   const pg=t.preguntas.map((p,k)=>`${k+1}. ${p.t}`).join("\n");
-  $("#pF").textContent=`EXAMEN FINAL ORAL INTEGRADOR · FÍSICA I · UTN FRSR
+  const rubTxt=RUB.map(r=>`- ${r.criterio} (${r.peso} %): ${r.ind}`).join("\n");
+  $("#pF").textContent=`EXAMEN FINAL INTEGRADOR · FÍSICA I · UTN
 Tarjeta ${t.id} · ${t.titulo}
 ${ejeTxt(t)}
 
@@ -475,24 +664,23 @@ ${t.situacion}
 
 Temas del programa: ${t.temas.join("; ")}.
 
-Resultados de aprendizaje:
+Resultados de aprendizaje evaluados:
 ${t.resultados.map(r=>"- "+r).join("\n")}
 
-Preguntas guía del tribunal:
+Consigna de desarrollo: exposición que presente la situación, el modelo físico con sus hipótesis y simplificaciones, las ecuaciones, el resultado y su interpretación física, y los límites de validez del modelo.
+
+Preguntas probables del tribunal:
 ${pg}
 
-Rúbrica institucional (puntaje máximo):
-- Comprensión conceptual (4): explica y fundamenta correctamente los principios y leyes físicas.
-- Modelización física (3): identifica variables, hipótesis y simplificaciones.
-- Integración temática (2): relaciona distintas unidades del programa.
-- Comunicación técnica (1): utiliza lenguaje científico y vocabulario técnico adecuado.`;
-  $("#pA").textContent=`Actuá como tribunal examinador de un examen final oral de Física I de ingeniería (UTN). En las fuentes de este cuaderno están mi tarjeta de examen ${t.id} «${t.titulo}», mis apuntes de la cátedra y la grabación de mi ensayo de exposición.
+Rúbrica (escala 1 a 10, aprobación desde 6):
+${rubTxt}`;
+  $("#pA").textContent=`Actuá como tribunal examinador de un examen final oral de Física I de ingeniería (UTN). En las fuentes de este cuaderno están mi tarjeta de examen ${t.id} «${t.titulo}», mis apuntes de la cátedra y la grabación de mi ensayo de exposición y respuestas.
 
 Evaluá la grabación así:
-1. Para cada una de las preguntas guía de la tarjeta, citá brevemente lo que dije y decime si es correcto, incompleto o incorrecto.
-2. Señalá errores conceptuales, hipótesis que usé sin explicitar, ecuaciones mal planteadas, magnitudes sin unidades y términos técnicos mal usados.
+1. Para cada pregunta probable de la tarjeta, citá brevemente lo que dije y decime si es correcto, incompleto o incorrecto.
+2. Señalá errores conceptuales, hipótesis que usé sin explicitar, ecuaciones mal planteadas, magnitudes sin unidades y términos técnicos mal usados. Marcá aparte cualquier error conceptual que consideres crítico.
 3. No me des la respuesta correcta completa: para cada falla, hacéme una repregunta que me obligue a corregirla y decime qué fuente del cuaderno consultar.
-4. Asigná un nivel (Excelente, Adecuado o Insuficiente) a cada criterio de la rúbrica de la tarjeta, con una oración de fundamento.
+4. Calificá de 1 a 10 cada criterio de la rúbrica de la tarjeta, con una oración de fundamento, y calculá el promedio ponderado.
 5. Terminá con las tres cosas que tengo que practicar antes del examen, en orden de prioridad.
 
 Basate solo en las fuentes del cuaderno. Si algo de lo que dije no se puede verificar con ellas, indicalo.`;
@@ -501,63 +689,74 @@ Basate solo en las fuentes del cuaderno. Si algo de lo que dije no se puede veri
 Mi tarjeta es ${t.id} «${t.titulo}».
 Situación: ${t.situacion}
 
-Preguntas guía:
+Preguntas probables:
 ${pg}
 
 Reglas de la simulación:
-- Primero pedime que exponga la situación con mi modelo. Escuchá sin interrumpir.
-- Después hacé las preguntas guía de a una y esperá mi respuesta antes de seguir.
+- Primero pedime que exponga el tema en unos 5 minutos. Escuchá sin interrumpir.
+- Después hacé un coloquio de unos 5 minutos: preguntas de a una, esperando mi respuesta antes de seguir. Incluí al menos una pregunta conceptual y otra de integración con contenidos ${otros} o de modificación de las condiciones del problema.
 - Si soy impreciso, si no justifico una hipótesis o si omito unidades, repreguntá como lo haría un profesor exigente. Pedime que dicte las ecuaciones que planteo.
-- No me des las respuestas ni me corrijas durante la entrevista.
-- Al final hacé una pregunta integradora sobre un contenido ${otros}, relacionada con esta situación.
-- Cuando diga "fin", dame la devolución: nivel estimado (Excelente, Adecuado o Insuficiente) en comprensión conceptual, modelización física, integración temática y comunicación técnica, con un fundamento breve para cada uno, y los errores que tengo que corregir.`;
+- No me des las respuestas ni me corrijas durante el coloquio.
+- Cuando diga "fin", dame la devolución: calificación de 1 a 10 en cada criterio con su fundamento y el promedio ponderado:
+${rubTxt}
+  Indicá si cometí algún error conceptual crítico y qué tengo que corregir.`;
 }
-function datosForm(){return{legajo:$("#f-legajo").value.trim(),apellido:$("#f-apellido").value.trim(),nombre:$("#f-nombre").value.trim(),dni:$("#f-dni").value.trim(),correo:$("#f-correo").value.trim(),mesa:$("#f-mesa").value}}
-function sortear(){
-  const a=TARJETAS[rnd(TARJETAS.length)];
-  const pool=TARJETAS.filter(t=>t.eje!==a.eje);
-  const b=pool[rnd(pool.length)];
-  return rnd(2)?[a.id,b.id]:[b.id,a.id];
-}
-$("#b-inscribir").addEventListener("click",async()=>{
+function datosForm(){return{legajo:$("#f-legajo").value.trim(),apellido:$("#f-apellido").value.trim(),nombre:$("#f-nombre").value.trim(),dni:$("#f-dni").value.trim(),correo:$("#f-correo").value.trim(),mesa:$("#f-mesa").value,adecuacion:$("#f-adec").value.trim()}}
+const idDe=d=>safe(d.mesa)+"__"+safe(d.legajo);
+$("#v-estudiante").addEventListener("click",ev=>{if(ev.target.id==="b-sim"){const m=cache.mesas[$("#f-mesa").value];if(!m)return;simOff=apertura(m).getTime()+5*MIN-Date.now();renderSim();render();toast("Reloj de demostración ubicado dentro de la ventana de sorteo.")}});
+$("#b-sim-off").addEventListener("click",()=>{simOff=0;renderSim();render()});
+$("#b-acceder").addEventListener("click",async()=>{
   const d=datosForm();const e=$("#ins-err");e.textContent="";
   if(mode==="connecting"){e.textContent="Esperá a que se conecte el sistema.";return}
   if(!d.mesa){e.textContent="No hay una mesa seleccionada.";return}
   if(!/^\d{3,7}$/.test(d.legajo)){e.textContent="Ingresá un legajo numérico.";return}
   if(!d.apellido||!d.nombre){e.textContent="Completá apellido y nombre.";return}
-  const m=cache.mesas[d.mesa];
-  const id=safe(d.mesa)+"__"+safe(d.legajo);
+  const m=cache.mesas[d.mesa];const id=idDe(d);
   try{
     const ex=await getFresh("inscripciones",id);
-    if(ex){insActual=ex;render();toast("Ya estabas inscripto en esta mesa: estas son tus tarjetas.");$("#sorteo").scrollIntoView({behavior:"smooth"});return}
-    if(new Date()>=cierre(m)){e.textContent="La inscripción a esta mesa cerró 72 horas antes del examen.";return}
-    const obj={id,...d,tarjetas:sortear(),elegida:null,sorteo:new Date().toISOString(),eleccion:null};
+    if(ex&&ex.tarjetas?.length){insActual=ex;render();toast("Ya ingresaste a la actividad: esta es tu asignación.");$("#sorteo").scrollIntoView({behavior:"smooth"});return}
+    const rehab=ex&&ex.rehabilitado;
+    if(!rehab&&estadoVentana(m)!=="abierta"){e.textContent=estadoVentana(m)==="antes"?"La actividad todavía no está habilitada. Se abre el "+fdt(apertura(m))+".":"La ventana de sorteo de esta mesa ya cerró.";return}
+    const a=TARJETAS[rnd(TARJETAS.length)];
+    const log=[...(ex?.log||[])];if(d.adecuacion&&!ex?.adecuacion)log.push({t:stamp(),op:"adecuacion",det:d.adecuacion});
+    log.push({t:stamp(),op:"asignacion1",det:a.id+(rehab?" (sorteo supervisado)":"")});
+    const obj={...(ex||{}),id,...d,adecuacion:d.adecuacion||ex?.adecuacion||"",tarjetas:[a.id],elegida:null,confirmada:null,rehabilitado:false,log,simulado:!!simOff||!!ex?.simulado};
     await put("inscripciones",id,obj);insActual=obj;render();
     $("#sorteo").scrollIntoView({behavior:"smooth"});
-  }catch(err){e.textContent="No se pudo registrar la inscripción: "+(err?.message||err)}
+  }catch(err){e.textContent="No se pudo registrar el ingreso: "+(err?.message||err)}
 });
 $("#b-consultar").addEventListener("click",async()=>{
   const d=datosForm();const e=$("#ins-err");e.textContent="";
-  const id=safe(d.mesa)+"__"+safe(d.legajo);
-  try{const ex=await getFresh("inscripciones",id);
-    if(!ex){e.textContent="No hay una inscripción con ese legajo en la mesa seleccionada.";return}
+  try{const ex=await getFresh("inscripciones",idDe(d));
+    if(!ex||!ex.tarjetas?.length){e.textContent="No hay una asignación con ese legajo en la mesa seleccionada.";return}
     insActual=ex;["apellido","nombre","dni","correo"].forEach(k=>{if(ex[k])$("#f-"+k).value=ex[k]});render();$("#sorteo").scrollIntoView({behavior:"smooth"});
   }catch(err){e.textContent=String(err?.message||err)}
 });
+$("#v-estudiante").addEventListener("click",async ev=>{
+  if(ev.target.id!=="b-segunda"||!insActual)return;
+  try{
+    const ex=await getFresh("inscripciones",insActual.id)||insActual;
+    if(ex.tarjetas.length>1||ex.elegida){insActual=ex;render();return}
+    const a=CARD[ex.tarjetas[0]];const pool=TARJETAS.filter(t=>t.eje!==a.eje);const b=pool[rnd(pool.length)];
+    const obj={...ex,tarjetas:[a.id,b.id],log:[...ex.log,{t:stamp(),op:"segunda",det:b.id}]};
+    await put("inscripciones",obj.id,obj);insActual=obj;render();
+  }catch(err){toast("No se pudo asignar la segunda tarjeta: "+(err?.message||err))}
+});
 let pendiente=null;
-$("#par").addEventListener("click",ev=>{
+$("#v-estudiante").addEventListener("click",ev=>{
   const b=ev.target.closest("[data-elegir]");if(!b)return;
   pendiente=b.dataset.elegir;const t=CARD[pendiente];
-  $("#dlg-txt").textContent=`Vas a defender la tarjeta ${t.id}, «${t.titulo}».`;
+  $("#dlg-txt").textContent=`Tu tema definitivo va a ser la tarjeta ${t.id}, «${t.titulo}».`;
   $("#dlg").showModal();
 });
 $("#dlg-no").addEventListener("click",()=>$("#dlg").close());
 $("#dlg-si").addEventListener("click",async()=>{
   $("#dlg").close();if(!insActual||!pendiente)return;
   try{
-    const ex=await getFresh("inscripciones",insActual.id);
-    if(ex&&ex.elegida){insActual=ex;render();toast("La elección ya estaba registrada.");return}
-    const obj={...(ex||insActual),elegida:pendiente,eleccion:new Date().toISOString()};
+    const ex=await getFresh("inscripciones",insActual.id)||insActual;
+    if(ex.elegida){insActual=ex;render();toast("La elección ya estaba registrada.");return}
+    if(!ex.tarjetas.includes(pendiente))return;
+    const obj={...ex,elegida:pendiente,confirmada:stamp(),log:[...ex.log,{t:stamp(),op:"confirmacion",det:pendiente}]};
     await put("inscripciones",obj.id,obj);insActual=obj;render();
     $("#prep").scrollIntoView({behavior:"smooth"});
   }catch(err){toast("No se pudo registrar la elección: "+(err?.message||err))}
@@ -570,15 +769,16 @@ document.addEventListener("click",async ev=>{
 $("#f-mesa").addEventListener("change",()=>{insActual=null;render()});
 
 /* ───────── TRIBUNAL ───────── */
-let selIns=null,miEval={};
+let selIns=null,mi={notas:{}};
 const evalsDe=iid=>Object.values(cache.evaluaciones).filter(e=>e.ins===iid);
-const totEval=e=>Object.keys(PTS).reduce((s,k)=>s+(e.niveles?.[k]?PTS[k][e.niveles[k]]:0),0);
-const completa=e=>Object.keys(PTS).every(k=>e.niveles?.[k]);
+const completa=e=>e&&RUB.every(r=>e.notas?.[r.id]);
+const totEval=e=>RUB.reduce((s,r)=>s+(e.notas?.[r.id]||0)*r.peso/100,0);
 function estadoIns(i,m){
   if(i.cierre)return i.cierre.ausente?`<span class="pill">Ausente</span>`:`<span class="pill ${i.cierre.nota>=(m?.aprob||6)?"ok":"bad"}">Nota ${i.cierre.nota}</span>`;
-  if(!i.elegida)return`<span class="pill">Sin elegir</span>`;
+  if(!i.tarjetas?.length)return i.rehabilitado?`<span class="pill acc">Rehabilitado</span>`:`<span class="pill">Sin asignar</span>`;
+  if(!i.elegida)return`<span class="pill">Sin confirmar</span>`;
   const n=evalsDe(i.id).filter(completa).length;
-  return n?`<span class="pill acc">Calificando ${n}/${m?.tribunal.length||"?"}</span>`:`<span class="pill">Inscripto</span>`;
+  return n?`<span class="pill acc">Calificando ${n}/${m?.tribunal.length||"?"}</span>`:`<span class="pill">Tema confirmado</span>`;
 }
 function renderTribunal(){
   fillMesaSelect($("#t-mesa"));
@@ -586,89 +786,98 @@ function renderTribunal(){
   const ps=$("#t-prof"),pv=ps.value;
   ps.innerHTML=m?m.tribunal.map((p,k)=>`<option value="${k}">${esc(p)}${k===0?" · preside":""}</option>`).join(""):"";
   if(m&&pv!==""&&+pv<m.tribunal.length)ps.value=pv;
-  $("#t-mesa-info").innerHTML=m?`${esc(fLarga(m))}${m.aula?" · "+esc(m.aula):""} · Tribunal de ${m.tribunal.length} profesores · Aprobación con ${esc(m.aprob)}${m.ejemplo?" · Datos de ejemplo":""}`:"Creá una mesa para empezar.";
-  const ins=Object.values(cache.inscripciones).filter(i=>m&&i.mesa===m.id).sort((a,b)=>(a.apellido+a.nombre).localeCompare(b.apellido+b.nombre,"es"));
-  $("#t-count").textContent=ins.length+(ins.length===1?" inscripto":" inscriptos");
+  $("#t-mesa-info").innerHTML=m?`${esc(fLarga(m))}${m.aula?" · "+esc(m.aula):""} · Tribunal de ${m.tribunal.length} profesores · Aprobación desde ${esc(m.aprob)} · Ventana de sorteo del ${esc(fdt(apertura(m)))} al ${esc(fdt(cierreV(m)))}${m.ejemplo?" · Datos de ejemplo":""}`:"Creá una mesa para empezar.";
+  const hs=m?horarios(m):{};
+  const ins=Object.values(cache.inscripciones).filter(i=>m&&i.mesa===m.id).sort((a,b)=>hs[a.id].orden-hs[b.id].orden);
+  $("#t-count").textContent=ins.length+(ins.length===1?" estudiante":" estudiantes")+(ins.length?" · fin estimado "+fh(new Date(hs[ins[ins.length-1].id].fin))+" h":"");
   $("#t-lista tbody").innerHTML=ins.length?ins.map(i=>`<tr class="click ${selIns===i.id?"sel":""}" data-ins="${esc(i.id)}" tabindex="0">
-    <td>${esc(i.legajo)}</td><td>${esc(i.apellido)}, ${esc(i.nombre)}</td>
-    <td class="codes">${i.tarjetas.map(x=>x===i.elegida?`<b>${esc(x)}</b>`:esc(x)).join(" · ")}</td>
-    <td>${i.elegida?esc(i.elegida+" "+CARD[i.elegida].titulo):"–"}</td><td>${estadoIns(i,m)}</td></tr>`).join(""):`<tr><td colspan="5" class="note">Todavía no hay inscriptos en esta mesa.</td></tr>`;
+    <td>${esc(fh(hs[i.id].ini))}<span class="note"> · B${hs[i.id].bloque}</span></td><td>${esc(i.legajo)}</td><td>${esc(i.apellido)}, ${esc(i.nombre)}${i.adecuacion?` <span class="pill acc">Adecuación</span>`:""}${i.simulado?` <span class="pill">Simulado</span>`:""}</td>
+    <td class="codes">${(i.tarjetas||[]).map(x=>x===i.elegida?`<b>${esc(x)}</b>`:esc(x)).join(" · ")||"–"}</td>
+    <td>${i.elegida?esc(i.elegida+" "+CARD[i.elegida].titulo):"–"}</td><td>${estadoIns(i,m)}</td></tr>`).join(""):`<tr><td colspan="6" class="note">Todavía no hay estudiantes en esta mesa.</td></tr>`;
   if(selIns&&!ins.some(i=>i.id===selIns))selIns=null;
   renderEval();
-}
-function rubHTML(lock){
-  return RUBRICA.map(c=>`<div class="rcrit"><div class="nm">${esc(c.criterio)}<small>hasta ${c.puntaje} ${c.puntaje===1?"punto":"puntos"}</small></div>
-    ${["E","A","I"].map(l=>`<button type="button" class="lv" data-c="${c.id}" data-l="${l}" aria-pressed="${miEval[c.id]===l}" ${lock?"disabled":""}><b><span>${NIV[l]}</span><span>${fmt(PTS[c.id][l])}</span></b>${esc(c[{E:"excelente",A:"adecuado",I:"insuficiente"}[l]])}</button>`).join("")}</div>`).join("");
 }
 let evalKey="";
 function renderEval(){
   const i=selIns&&cache.inscripciones[selIns];const m=i&&cache.mesas[i.mesa];
   $("#eval").classList.toggle("hidden",!i);
   if(!i)return;
-  const prof=+$("#t-prof").value||0;
-  const eid=i.id+"__p"+prof;
-  const key=eid;
-  if(evalKey!==key){const e=cache.evaluaciones[eid];miEval={...(e?.niveles||{})};$("#e-obs").value=e?.obs||"";evalKey=key}
+  const prof=+$("#t-prof").value||0;const eid=i.id+"__p"+prof;
+  if(evalKey!==eid){const e=cache.evaluaciones[eid];mi={notas:{...(e?.notas||{})}};$("#e-obs").value=e?.obs||"";$("#e-q1").checked=!!e?.q1;$("#e-q2").checked=!!e?.q2;$("#e-crit").checked=!!e?.critico;$("#e-crit-t").value=e?.criticoTxt||"";evalKey=eid}
+  const hr=horarios(m)[i.id];
   $("#e-tit").textContent=`${i.apellido}, ${i.nombre} · Legajo ${i.legajo}`;
-  $("#e-meta").textContent=`Sorteo ${fdt(i.sorteo)}${i.eleccion?" · Elección "+fdt(i.eleccion):""}`;
+  $("#e-meta").textContent=`Horario ${fh(hr.ini)} a ${fh(hr.fin)} h · bloque ${hr.bloque}`;
+  $("#e-adec").classList.toggle("hidden",!i.adecuacion);if(i.adecuacion)$("#e-adec").textContent="Adecuación razonable solicitada: "+i.adecuacion;
   const t=i.elegida&&CARD[i.elegida];
-  if(!t){$("#e-card").innerHTML=`<p class="note">El estudiante todavía no eligió entre ${esc(i.tarjetas.join(" y "))}. Sin elección registrada, defiende la tarjeta que elija frente al tribunal.</p>`;$("#e-pg").innerHTML="";$("#e-int").textContent="";$("#e-otra").textContent=""}
+  if(!t){$("#e-card").innerHTML=`<p class="note">${i.tarjetas?.length?"El estudiante todavía no confirmó su tema definitivo ("+esc(i.tarjetas.join(" / "))+").":"El estudiante no tiene tarjeta asignada."}</p>`;$("#e-pg").innerHTML="";$("#e-int").innerHTML=""}
   else{
     $("#e-card").innerHTML=cardHTML(t);
     $("#e-pg").innerHTML=pgHTML(t);
-    $("#e-int").innerHTML=`<b style="font-weight:500">Pregunta integradora · Eje ${esc(t.integradora.eje)} ${esc(EJES[t.integradora.eje]?.nombre||"")}</b><br>${esc(t.integradora.t)}<br><span class="note">Material reservado al tribunal: el estudiante no la ve.</span>`;
-    const o=CARD[i.tarjetas.find(x=>x!==i.elegida)];
-    $("#e-otra").textContent=`Tarjeta extraída y no elegida: ${o.id} «${o.titulo}» (${ejeTxt(o)}).`;
+    $("#e-int").innerHTML=`<b style="font-weight:500">Pregunta integradora sugerida · Eje ${esc(t.integradora.eje)} ${esc(EJES[t.integradora.eje]?.nombre||"")}</b><br>${esc(t.integradora.t)}<br><span class="note">Material reservado al tribunal.</span>`;
   }
+  $("#e-log").innerHTML=`<thead><tr><th>Fecha y hora</th><th>Operación</th><th>Detalle</th></tr></thead><tbody>${(i.log||[]).map(l=>`<tr><td>${esc(fdt(l.t))}</td><td>${esc(OPS[l.op]||l.op)}</td><td>${esc(l.det||"")}</td></tr>`).join("")||`<tr><td colspan="3" class="note">Sin operaciones.</td></tr>`}</tbody>`;
+  $("#e-cont").innerHTML=i.cierre?"":`<label for="e-mot">Incidencia técnica documentada (caída del campus, duplicación de tarjetas, falta de conectividad)</label><textarea id="e-mot" placeholder="Describí la incidencia y la constancia que la respalda"></textarea><div class="row" style="margin-top:8px"><button class="btn ghost sm" id="b-anular">Anular la asignación y habilitar un sorteo supervisado</button><span class="note err" id="anu-err"></span></div>`;
   const lock=!!i.cierre;
   $("#e-quien").textContent="Califica: "+(m?.tribunal[prof]||"");
-  $("#e-rub").innerHTML=rubHTML(lock);
-  $("#e-obs").disabled=lock;$("#b-guardar").disabled=lock||!t;
-  const mi=Object.keys(PTS).reduce((s,k)=>s+(miEval[k]?PTS[k][miEval[k]]:0),0);
-  $("#e-mi").textContent=Object.keys(miEval).length?fmt(mi):"–";
-  // consolidación
+  $("#e-rub").innerHTML=RUB.map(r=>`<div class="rrow"><div class="nm">${r.criterio}<small>${r.peso} % · ${r.ind}</small></div><div class="nums">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" class="nb" data-c="${r.id}" data-n="${n}" aria-pressed="${mi.notas[r.id]===n}" ${lock?"disabled":""} aria-label="${r.criterio} ${n}">${n}</button>`).join("")}</div></div>`).join("");
+  ["e-obs","e-q1","e-q2","e-crit","e-crit-t"].forEach(x=>$("#"+x).disabled=lock);$("#b-guardar").disabled=lock||!t;
+  $("#e-mi").textContent=Object.keys(mi.notas).length?fmt(totEval(mi)):"–";
   const evs=m.tribunal.map((p,k)=>cache.evaluaciones[i.id+"__p"+k]);
   $("#e-cons").innerHTML=`<thead><tr><th>Criterio</th>${m.tribunal.map(p=>`<th>${esc(p)}</th>`).join("")}<th>Promedio</th></tr></thead><tbody>`+
-    RUBRICA.map(c=>{const vals=evs.map(e=>e?.niveles?.[c.id]?PTS[c.id][e.niveles[c.id]]:null);const ok=vals.filter(v=>v!==null);
-      return`<tr><td>${esc(c.criterio)}</td>${evs.map(e=>`<td>${e?.niveles?.[c.id]?esc(NIV[e.niveles[c.id]])+" · "+fmt(PTS[c.id][e.niveles[c.id]]):"–"}</td>`).join("")}<td>${ok.length?fmt(ok.reduce((a,b)=>a+b,0)/ok.length):"–"}</td></tr>`}).join("")+
-    `<tr><td><b style="font-weight:500">Total</b></td>${evs.map(e=>`<td><b style="font-weight:500">${e&&completa(e)?fmt(totEval(e)):"–"}</b></td>`).join("")}<td></td></tr></tbody>`;
-  const comp=evs.filter(e=>e&&completa(e));
+    RUB.map(r=>{const v=evs.map(e=>e?.notas?.[r.id]??null),ok=v.filter(x=>x!==null);
+      return`<tr><td>${r.criterio} <span class="note">${r.peso} %</span></td>${v.map(x=>`<td>${x??"–"}</td>`).join("")}<td>${ok.length?fmt(ok.reduce((a,b)=>a+b,0)/ok.length):"–"}</td></tr>`}).join("")+
+    `<tr><td><b style="font-weight:500">Total ponderado</b></td>${evs.map(e=>`<td><b style="font-weight:500">${completa(e)?fmt(totEval(e)):"–"}</b></td>`).join("")}<td></td></tr>
+    <tr><td>Preguntas mínimas</td>${evs.map(e=>`<td>${e?(e.q1&&e.q2?"Completas":"Incompletas"):"–"}</td>`).join("")}<td></td></tr>
+    <tr><td>Error conceptual crítico</td>${evs.map(e=>`<td>${e?(e.critico?"Sí: "+esc(e.criticoTxt||""):"No"):"–"}</td>`).join("")}<td></td></tr></tbody>`;
+  const comp=evs.filter(completa);
   const prom=comp.length?comp.reduce((s,e)=>s+totEval(e),0)/comp.length:null;
   const prop=prom===null?null:Math.max(1,Math.floor(prom+1e-9));
   $("#e-prom").textContent=prom===null?"–":fmt(prom);
   $("#e-prop").textContent=prop===null?"–":prop;
   const notaIn=$("#e-nota");
   if(lock){notaIn.value=i.cierre.ausente?"":i.cierre.nota;$("#e-aus").checked=!!i.cierre.ausente}
-  else if(notaIn.dataset.for!==i.id){notaIn.value=prop??"";$("#e-aus").checked=false}
+  else if(notaIn.dataset.for!==i.id){notaIn.value=prop??"";$("#e-aus").checked=false;notaIn.dataset.touched=""}
   else if(!notaIn.dataset.touched&&prop!==null)notaIn.value=prop;
   notaIn.dataset.for=i.id;notaIn.disabled=lock;$("#e-aus").disabled=lock;
   const tots=comp.map(totEval);const disp=tots.length>1?Math.max(...tots)-Math.min(...tots):0;
-  const avisos=[];
-  if(comp.length<2)avisos.push(`Para asentar hacen falta las calificaciones de al menos dos profesores del tribunal (cargadas: ${comp.length}).`);
-  if(disp>=2)avisos.push(`Hay ${fmt(disp)} puntos de diferencia entre profesores: conviene deliberar antes de asentar.`);
-  if(lock)avisos.unshift(`Asentada el ${fdt(i.cierre.fecha)}${i.cierre.ausente?" como ausente":" con nota "+i.cierre.nota+" ("+LETRAS[i.cierre.nota]+"), "+(i.cierre.nota>=m.aprob?"aprobado":"desaprobado")}. El registro ya no se puede modificar.`);
-  $("#e-aviso").textContent=avisos.join(" ");
+  const av=[];
+  if(lock)av.push(`Asentada el ${fdt(i.cierre.fecha)}${i.cierre.ausente?" como ausente":" con nota "+i.cierre.nota+" ("+LETRAS[i.cierre.nota]+"), "+i.cierre.resultado.toLowerCase()}. El registro ya no se puede modificar.`);
+  else{
+    if(comp.length<2)av.push(`Para asentar hacen falta las calificaciones de al menos dos profesores (cargadas: ${comp.length}).`);
+    if(disp>=2)av.push(`Hay ${fmt(disp)} puntos de diferencia entre profesores: conviene deliberar antes de asentar.`);
+    if(comp.some(e=>e.critico))av.push("Un profesor registró un error conceptual crítico: el tribunal debe considerarlo en la nota definitiva.");
+    if(comp.length&&!comp.some(e=>e.q1&&e.q2))av.push("Ningún profesor registró las dos preguntas mínimas del coloquio.");
+  }
+  $("#e-aviso").textContent=av.join(" ");
   $("#b-asentar").disabled=lock||!t&&!$("#e-aus").checked;
   if(!$("#ficha-prev").classList.contains("hidden"))$("#ficha-prev").innerHTML=`<div class="sheet">${fichaBody(i)}</div>`;
 }
-$("#t-lista").addEventListener("click",ev=>{const r=ev.target.closest("[data-ins]");if(!r)return;selIns=r.dataset.ins;evalKey="";$("#e-nota").dataset.touched="";$("#ficha-prev").classList.add("hidden");render();$("#eval").scrollIntoView({behavior:"smooth"})});
+$("#t-lista").addEventListener("click",ev=>{const r=ev.target.closest("[data-ins]");if(!r)return;selIns=r.dataset.ins;evalKey="";$("#ficha-prev").classList.add("hidden");$("#b-ver-ficha").textContent="Ver ficha";render();$("#eval").scrollIntoView({behavior:"smooth"})});
 $("#t-lista").addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.dataset.ins)ev.target.click()});
 $("#t-mesa").addEventListener("change",()=>{selIns=null;render()});
 $("#t-prof").addEventListener("change",()=>{evalKey="";render()});
-$("#e-rub").addEventListener("click",ev=>{const b=ev.target.closest(".lv");if(!b||b.disabled)return;miEval[b.dataset.c]=b.dataset.l;renderEval()});
+$("#e-rub").addEventListener("click",ev=>{const b=ev.target.closest(".nb");if(!b||b.disabled)return;mi.notas[b.dataset.c]=+b.dataset.n;renderEval()});
 $("#e-nota").addEventListener("input",ev=>ev.target.dataset.touched="1");
 $("#e-aus").addEventListener("change",renderEval);
 $("#b-guardar").addEventListener("click",async()=>{
   const i=cache.inscripciones[selIns];const prof=+$("#t-prof").value||0;const m=cache.mesas[i.mesa];$("#e-err").textContent="";
-  if(!completa({niveles:miEval})){$("#e-err").textContent="Falta asignar nivel a algún criterio.";return}
+  if(!completa(mi)){$("#e-err").textContent="Falta calificar algún criterio.";return}
+  if($("#e-crit").checked&&!$("#e-crit-t").value.trim()){$("#e-err").textContent="Describí el error conceptual crítico.";return}
   const id=i.id+"__p"+prof;
-  try{await put("evaluaciones",id,{id,ins:i.id,mesa:i.mesa,prof,profesor:m.tribunal[prof],niveles:{...miEval},obs:$("#e-obs").value.trim(),fecha:new Date().toISOString()});toast("Calificación guardada.")}
+  try{await put("evaluaciones",id,{id,ins:i.id,mesa:i.mesa,prof,profesor:m.tribunal[prof],notas:{...mi.notas},q1:$("#e-q1").checked,q2:$("#e-q2").checked,critico:$("#e-crit").checked,criticoTxt:$("#e-crit-t").value.trim(),obs:$("#e-obs").value.trim(),fecha:new Date().toISOString()});toast("Calificación guardada.")}
   catch(err){$("#e-err").textContent="No se pudo guardar: "+(err?.message||err)}
+});
+$("#eval").addEventListener("click",async ev=>{
+  if(ev.target.id!=="b-anular")return;
+  const i=cache.inscripciones[selIns];const mot=$("#e-mot").value.trim();const m=cache.mesas[i.mesa];
+  if(!mot){$("#anu-err").textContent="La anulación requiere describir la incidencia.";return}
+  const obj={...i,tarjetas:[],elegida:null,confirmada:null,rehabilitado:true,log:[...(i.log||[]),{t:stamp(),op:"anulacion",det:mot+" · registrada por "+m.tribunal[+$("#t-prof").value||0]}]};
+  try{await put("inscripciones",i.id,obj);toast("Asignación anulada. El estudiante puede repetir el sorteo en presencia del tribunal.")}catch(err){$("#anu-err").textContent=String(err?.message||err)}
 });
 $("#b-asentar").addEventListener("click",async()=>{
   const i=cache.inscripciones[selIns];const m=cache.mesas[i.mesa];const e=$("#a-err");e.textContent="";
   const aus=$("#e-aus").checked;
-  const comp=m.tribunal.map((p,k)=>cache.evaluaciones[i.id+"__p"+k]).filter(x=>x&&completa(x));
+  const comp=m.tribunal.map((p,k)=>cache.evaluaciones[i.id+"__p"+k]).filter(completa);
   const nota=+$("#e-nota").value;
   if(!aus){
     if(comp.length<2){e.textContent="Se necesitan al menos dos calificaciones del tribunal.";return}
@@ -692,45 +901,47 @@ $("#b-mesa").addEventListener("click",async()=>{
   if(nb&&!/^https:\/\//.test(nb)){e.textContent="El enlace debe empezar con https://";return}
   const id="M-"+f.replace(/-/g,"")+"-"+h.replace(":","");
   if(cache.mesas[id]){e.textContent="Ya existe una mesa en esa fecha y hora.";return}
-  try{await put("mesas",id,{id,fecha:f,hora:h,llamado:$("#m-llamado").value.trim()||"Mesa de examen",aula:$("#m-aula").value.trim(),aprob:Math.min(10,Math.max(1,+$("#m-aprob").value||6)),tribunal:trib,notebook:nb,creada:new Date().toISOString()});
-    $("#t-mesa").value=id;["m-fecha","m-llamado","m-aula","m-trib","m-nb"].forEach(x=>$("#"+x).value="");$("#d-mesa").open=false;selIns=null;render();toast("Mesa creada.")}
+  try{await put("mesas",id,{id,fecha:f,hora:h,vhoras:Math.min(72,Math.max(1,+$("#m-vhoras").value||12)),llamado:$("#m-llamado").value.trim()||"Mesa de examen",aula:$("#m-aula").value.trim(),aprob:Math.min(10,Math.max(1,+$("#m-aprob").value||6)),tribunal:trib,notebook:nb,consultas:$("#m-cons").value.trim(),creada:new Date().toISOString()});
+    $("#t-mesa").value=id;["m-fecha","m-llamado","m-aula","m-trib","m-nb","m-cons"].forEach(x=>$("#"+x).value="");$("#d-mesa").open=false;selIns=null;render();toast("Mesa creada.")}
   catch(err){e.textContent="No se pudo crear: "+(err?.message||err)}
 });
 
-/* ───────── documentos: ficha y acta ───────── */
+/* ───────── documentos: ficha, acta, comprobante ───────── */
 const DOCCSS=`body{font:13px/1.45 Georgia,'Times New Roman',serif;color:#111;margin:0;padding:24px}.sheet{max-width:780px;margin:auto}h1{font:600 18px/1.2 Arial,sans-serif;margin:0}h2{font:600 14px Arial,sans-serif;margin:18px 0 6px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:5px 7px;text-align:left;vertical-align:top}th{background:#f0f0f0;font:600 12px Arial,sans-serif}.cab{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}.cab small{display:block;font:12px Arial,sans-serif;color:#444}.firmas{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}.firmas div{border-top:1px solid #111;padding-top:6px;font-size:12px;text-align:center}@page{size:A4;margin:16mm}`;
-function cab(titulo,cod){return`<div class="cab"><div><h1>${titulo}</h1><small>Física I · Examen final oral integrador</small><small>UTN Facultad Regional San Rafael · Departamento de Materias Básicas</small></div><div style="text-align:right"><small>${cod}</small></div></div>`}
+function cab(titulo,cod){return`<div class="cab"><div><h1>${titulo}</h1><small>Física I · Examen final integrador mediante tarjetas</small><small>Universidad Tecnológica Nacional · Departamento de Materias Básicas</small></div><div style="text-align:right"><small>${cod}</small></div></div>`}
+const logTabla=i=>`<table><tr><th>Fecha y hora</th><th>Operación</th><th>Detalle</th></tr>${(i.log||[]).map(l=>`<tr><td>${esc(fdt(l.t))}</td><td>${esc(OPS[l.op]||l.op)}</td><td>${esc(l.det||"")}</td></tr>`).join("")}</table>${i.simulado?"<p><small>Registro generado con reloj de demostración.</small></p>":""}`;
 function fichaBody(i){
-  const m=cache.mesas[i.mesa];const evs=m.tribunal.map((p,k)=>cache.evaluaciones[i.id+"__p"+k]);
-  const c=i.cierre;
+  const m=cache.mesas[i.mesa];const evs=m.tribunal.map((p,k)=>cache.evaluaciones[i.id+"__p"+k]);const c=i.cierre;const hr=horarios(m)[i.id];
   return cab("Ficha Individual de Evaluación","FI-F1-01")+
   `<table><tr><th>Estudiante</th><td>${esc(i.apellido)}, ${esc(i.nombre)}</td><th>Legajo</th><td>${esc(i.legajo)}</td></tr>
   <tr><th>DNI</th><td>${esc(i.dni||"")}</td><th>Mesa</th><td>${esc(fLarga(m))}</td></tr>
-  <tr><th>Turno</th><td>${esc(m.llamado||"")}</td><th>Aula</th><td>${esc(m.aula||"")}</td></tr></table>
-  <h2>Tarjetas</h2><table><tr><th>Extraídas en el sorteo (${esc(fdt(i.sorteo))})</th><td>${i.tarjetas.map(x=>esc(x+" · "+CARD[x].titulo)).join("<br>")}</td></tr>
-  <tr><th>Elegida para defender (${esc(fdt(i.eleccion))})</th><td>${i.elegida?esc(i.elegida+" · "+CARD[i.elegida].titulo):"Sin elección registrada"}</td></tr>
-  <tr><th>Pregunta integradora</th><td>${i.elegida?"Eje "+esc(CARD[i.elegida].integradora.eje)+" · "+esc(CARD[i.elegida].integradora.t):""}</td></tr></table>
-  <h2>Rúbrica institucional</h2><table><tr><th>Criterio</th>${m.tribunal.map(p=>`<th>${esc(p)}</th>`).join("")}<th>Promedio</th></tr>
-  ${RUBRICA.map(cr=>{const v=evs.map(e=>e?.niveles?.[cr.id]?PTS[cr.id][e.niveles[cr.id]]:null),ok=v.filter(x=>x!==null);return`<tr><td>${esc(cr.criterio)} (${cr.puntaje})</td>${evs.map(e=>`<td>${e?.niveles?.[cr.id]?esc(NIV[e.niveles[cr.id]])+" · "+fmt(PTS[cr.id][e.niveles[cr.id]]):""}</td>`).join("")}<td>${ok.length?fmt(ok.reduce((a,b)=>a+b,0)/ok.length):""}</td></tr>`}).join("")}
-  <tr><th>Total</th>${evs.map(e=>`<th>${e&&completa(e)?fmt(totEval(e)):""}</th>`).join("")}<th>${c?.promedio!=null?fmt(c.promedio):""}</th></tr></table>
+  <tr><th>Turno</th><td>${esc(m.llamado||"")}</td><th>Horario</th><td>${esc(fh(hr.ini))} a ${esc(fh(hr.fin))} h · bloque ${hr.bloque}</td></tr>
+  ${i.adecuacion?`<tr><th>Adecuación</th><td colspan="3">${esc(i.adecuacion)}</td></tr>`:""}</table>
+  <h2>Sorteo</h2><table><tr><th>Tarjetas asignadas</th><td>${(i.tarjetas||[]).map(x=>esc(x+" · "+CARD[x].titulo)).join("<br>")}</td></tr>
+  <tr><th>Tema definitivo</th><td>${i.elegida?esc(i.elegida+" · "+CARD[i.elegida].titulo)+" · confirmado el "+esc(fdt(i.confirmada)):"Sin confirmar"}</td></tr></table>
+  <h2>Registro de operaciones</h2>${logTabla(i)}
+  <h2>Rúbrica</h2><table><tr><th>Criterio</th><th>Peso</th>${m.tribunal.map(p=>`<th>${esc(p)}</th>`).join("")}<th>Promedio</th></tr>
+  ${RUB.map(r=>{const v=evs.map(e=>e?.notas?.[r.id]??null),ok=v.filter(x=>x!==null);return`<tr><td>${r.criterio}</td><td>${r.peso} %</td>${v.map(x=>`<td>${x??""}</td>`).join("")}<td>${ok.length?fmt(ok.reduce((a,b)=>a+b,0)/ok.length):""}</td></tr>`}).join("")}
+  <tr><th colspan="2">Total ponderado</th>${evs.map(e=>`<th>${completa(e)?fmt(totEval(e)):""}</th>`).join("")}<th>${c?.promedio!=null?fmt(c.promedio):""}</th></tr>
+  <tr><td colspan="2">Pregunta conceptual y de integración o modificación de condiciones</td>${evs.map(e=>`<td>${e?(e.q1&&e.q2?"Sí":"Incompleto"):""}</td>`).join("")}<td></td></tr>
+  <tr><td colspan="2">Error conceptual crítico</td>${evs.map(e=>`<td>${e?(e.critico?"Sí: "+esc(e.criticoTxt||""):"No"):""}</td>`).join("")}<td></td></tr></table>
   <h2>Observaciones</h2><table>${evs.map((e,k)=>`<tr><th style="width:30%">${esc(m.tribunal[k])}</th><td>${esc(e?.obs||"")}</td></tr>`).join("")}</table>
   <h2>Dictamen</h2><table><tr><th>Calificación</th><td>${c?(c.ausente?"Ausente":esc(c.nota)+" ("+LETRAS[c.nota]+")"):"Pendiente"}</td><th>Resultado</th><td>${c?esc(c.resultado):""}</td></tr>
   <tr><th>Asentado</th><td colspan="3">${c?esc(fdt(c.fecha)):""}</td></tr></table>
   <div class="firmas">${m.tribunal.map(p=>`<div>${esc(p)}</div>`).join("")}</div>`;
 }
 function actaBody(m){
-  const ins=Object.values(cache.inscripciones).filter(i=>i.mesa===m.id).sort((a,b)=>(a.apellido+a.nombre).localeCompare(b.apellido+b.nombre,"es"));
-  const ap=ins.filter(i=>i.cierre&&!i.cierre.ausente&&i.cierre.nota>=m.aprob).length,
-        de=ins.filter(i=>i.cierre&&!i.cierre.ausente&&i.cierre.nota<m.aprob).length,
-        au=ins.filter(i=>i.cierre?.ausente).length,pe=ins.filter(i=>!i.cierre).length;
-  return cab("Acta de examen final oral","Física I")+
+  const hs=horarios(m);
+  const ins=Object.values(cache.inscripciones).filter(i=>i.mesa===m.id).sort((a,b)=>hs[a.id].orden-hs[b.id].orden);
+  const cnt=f=>ins.filter(f).length;
+  return cab("Acta de examen final","Física I")+
   `<table><tr><th>Fecha</th><td>${esc(fLarga(m))}</td><th>Turno</th><td>${esc(m.llamado||"")}</td></tr>
-  <tr><th>Aula</th><td>${esc(m.aula||"")}</td><th>Aprobación</th><td>${esc(m.aprob)} (${LETRAS[m.aprob]||""})</td></tr>
+  <tr><th>Aula</th><td>${esc(m.aula||"")}</td><th>Aprobación</th><td>desde ${esc(m.aprob)} (${LETRAS[m.aprob]||""})</td></tr>
   <tr><th>Tribunal</th><td colspan="3">${m.tribunal.map((p,k)=>esc(p)+(k===0?" (presidente)":"")).join(" · ")}</td></tr></table>
-  <h2>Estudiantes</h2><table><thead><tr><th>N.º</th><th>Legajo</th><th>Apellido y nombre</th><th>Tarjetas extraídas</th><th>Defendida</th><th>Nota</th><th>En letras</th><th>Resultado</th></tr></thead><tbody>
-  ${ins.length?ins.map((i,k)=>`<tr><td>${k+1}</td><td>${esc(i.legajo)}</td><td>${esc(i.apellido)}, ${esc(i.nombre)}</td><td>${esc(i.tarjetas.join(", "))}</td><td>${esc(i.elegida||"–")}</td><td>${i.cierre&&!i.cierre.ausente?esc(i.cierre.nota):""}</td><td>${i.cierre&&!i.cierre.ausente?LETRAS[i.cierre.nota]:""}</td><td>${i.cierre?esc(i.cierre.resultado):"Pendiente"}</td></tr>`).join(""):`<tr><td colspan="8">Sin inscriptos.</td></tr>`}
+  <h2>Estudiantes</h2><table><thead><tr><th>N.º</th><th>Horario</th><th>Legajo</th><th>Apellido y nombre</th><th>Tarjetas asignadas</th><th>Tema</th><th>Nota</th><th>En letras</th><th>Resultado</th></tr></thead><tbody>
+  ${ins.length?ins.map((i,k)=>`<tr><td>${k+1}</td><td>${esc(fh(hs[i.id].ini))}</td><td>${esc(i.legajo)}</td><td>${esc(i.apellido)}, ${esc(i.nombre)}</td><td>${esc((i.tarjetas||[]).join(", "))}</td><td>${esc(i.elegida||"–")}</td><td>${i.cierre&&!i.cierre.ausente?esc(i.cierre.nota):""}</td><td>${i.cierre&&!i.cierre.ausente?LETRAS[i.cierre.nota]:""}</td><td>${i.cierre?esc(i.cierre.resultado):"Pendiente"}</td></tr>`).join(""):`<tr><td colspan="9">Sin estudiantes.</td></tr>`}
   </tbody></table>
-  <h2>Resumen</h2><table><tr><th>Inscriptos</th><td>${ins.length}</td><th>Aprobados</th><td>${ap}</td><th>Desaprobados</th><td>${de}</td><th>Ausentes</th><td>${au}</td><th>Pendientes</th><td>${pe}</td></tr></table>
+  <h2>Resumen</h2><table><tr><th>Estudiantes</th><td>${ins.length}</td><th>Aprobados</th><td>${cnt(i=>i.cierre&&!i.cierre.ausente&&i.cierre.nota>=m.aprob)}</td><th>Desaprobados</th><td>${cnt(i=>i.cierre&&!i.cierre.ausente&&i.cierre.nota<m.aprob)}</td><th>Ausentes</th><td>${cnt(i=>i.cierre?.ausente)}</td><th>Pendientes</th><td>${cnt(i=>!i.cierre)}</td></tr></table>
   <div class="firmas">${m.tribunal.map(p=>`<div>${esc(p)}</div>`).join("")}</div>`;
 }
 const docHTML=(t,b)=>`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${esc(t)}</title><style>${DOCCSS}</style></head><body><div class="sheet">${b}</div></body></html>`;
@@ -741,7 +952,7 @@ async function bajar(filename,data,errEl){
       const a=document.createElement("a");a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true}
     catch(e){errEl.textContent="No se pudo descargar el archivo.";return false}
   }
-  let d=null;try{d=await window.claude?.use?.("downloads")}catch(e){}
+  let d=null;try{d=await window.claude.use("downloads")}catch(e){}
   if(!d){errEl.textContent="La descarga no está disponible en esta vista. El documento se muestra en pantalla.";return false}
   try{await d.save({filename,data});return true}
   catch(e){if(e?.code!=="declined")errEl.textContent="No se pudo descargar ("+(e?.code||e)+")."}
@@ -749,8 +960,8 @@ async function bajar(filename,data,errEl){
 $("#b-ficha").addEventListener("click",()=>{const i=cache.inscripciones[selIns];if(!i)return;
   bajar(`Ficha_FI-F1-01_${safe(i.legajo)}_${safe(i.mesa)}.html`,docHTML("Ficha FI-F1-01 · "+i.apellido,fichaBody(i)),$("#a-err")).then(ok=>{if(ok===false){$("#ficha-prev").classList.remove("hidden");renderEval()}})});
 $("#b-ver-ficha").addEventListener("click",()=>{const el=$("#ficha-prev");el.classList.toggle("hidden");$("#b-ver-ficha").textContent=el.classList.contains("hidden")?"Ver ficha":"Ocultar ficha";renderEval()});
-$("#b-comprobante").addEventListener("click",()=>{const i=insActual;if(!i)return;const m=cache.mesas[i.mesa];
-  const b=cab("Comprobante de inscripción y elección de tarjeta","Física I")+`<table><tr><th>Estudiante</th><td>${esc(i.apellido)}, ${esc(i.nombre)}</td></tr><tr><th>Legajo</th><td>${esc(i.legajo)}</td></tr><tr><th>Mesa</th><td>${esc(fLarga(m))} · ${esc(m.llamado||"")}</td></tr><tr><th>Tarjetas extraídas</th><td>${i.tarjetas.map(x=>esc(x+" · "+CARD[x].titulo)).join("<br>")} <br><small>Sorteo: ${esc(fdt(i.sorteo))}</small></td></tr><tr><th>Tarjeta elegida</th><td>${esc(i.elegida+" · "+CARD[i.elegida].titulo)}<br><small>Elección: ${esc(fdt(i.eleccion))}</small></td></tr><tr><th>Registro</th><td>${esc(i.id)}</td></tr></table>`;
+$("#b-comprobante").addEventListener("click",()=>{const i=insActual;if(!i?.elegida)return;const m=cache.mesas[i.mesa];const hr=horarios(m)[i.id];
+  const b=cab("Comprobante de sorteo y tema definitivo","Física I")+`<table><tr><th>Estudiante</th><td>${esc(i.apellido)}, ${esc(i.nombre)}</td></tr><tr><th>Legajo</th><td>${esc(i.legajo)}</td></tr><tr><th>Mesa</th><td>${esc(fLarga(m))} · ${esc(m.llamado||"")}</td></tr><tr><th>Horario provisorio</th><td>${esc(fh(hr.ini))} a ${esc(fh(hr.fin))} h · bloque ${hr.bloque}</td></tr><tr><th>Tarjetas asignadas</th><td>${i.tarjetas.map(x=>esc(x+" · "+CARD[x].titulo)).join("<br>")}</td></tr><tr><th>Tema definitivo</th><td>${esc(i.elegida+" · "+CARD[i.elegida].titulo)}</td></tr><tr><th>Registro</th><td>${esc(i.id)}</td></tr></table><h2>Operaciones</h2>${logTabla(i)}`;
   bajar(`Comprobante_FisicaI_${safe(i.legajo)}.html`,docHTML("Comprobante",b),$("#ins-err"))});
 function renderActa(){
   fillMesaSelect($("#a-mesa"));
@@ -760,19 +971,19 @@ function renderActa(){
 $("#a-mesa").addEventListener("change",renderActa);
 $("#b-acta").addEventListener("click",()=>{const m=cache.mesas[$("#a-mesa").value];if(!m)return;bajar(`Acta_FisicaI_${safe(m.id)}.html`,docHTML("Acta Física I "+m.fecha,actaBody(m)),$("#acta-err"))});
 $("#b-csv").addEventListener("click",()=>{const m=cache.mesas[$("#a-mesa").value];if(!m)return;
-  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
-  const ins=Object.values(cache.inscripciones).filter(i=>i.mesa===m.id).sort((a,b)=>(a.apellido+a.nombre).localeCompare(b.apellido+b.nombre,"es"));
-  const rows=[["Legajo","Apellido","Nombre","DNI","Tarjeta 1","Tarjeta 2","Tarjeta defendida","Fecha sorteo","Fecha elección","Nota","Nota en letras","Resultado","Promedio tribunal"],
-    ...ins.map(i=>[i.legajo,i.apellido,i.nombre,i.dni,i.tarjetas[0],i.tarjetas[1],i.elegida||"",i.sorteo,i.eleccion||"",i.cierre&&!i.cierre.ausente?i.cierre.nota:"",i.cierre&&!i.cierre.ausente?LETRAS[i.cierre.nota]:"",i.cierre?.resultado||"Pendiente",i.cierre?.promedio!=null?String(i.cierre.promedio).replace(".",","):""])];
+  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const hs=horarios(m);
+  const ins=Object.values(cache.inscripciones).filter(i=>i.mesa===m.id).sort((a,b)=>hs[a.id].orden-hs[b.id].orden);
+  const rows=[["Horario","Legajo","Apellido","Nombre","DNI","Tarjeta 1","Tarjeta 2","Tema definitivo","Confirmación","Nota","Nota en letras","Resultado","Promedio tribunal"],
+    ...ins.map(i=>[fh(hs[i.id].ini),i.legajo,i.apellido,i.nombre,i.dni,i.tarjetas?.[0]||"",i.tarjetas?.[1]||"",i.elegida||"",i.confirmada||"",i.cierre&&!i.cierre.ausente?i.cierre.nota:"",i.cierre&&!i.cierre.ausente?LETRAS[i.cierre.nota]:"",i.cierre?.resultado||"Pendiente",i.cierre?.promedio!=null?String(Math.round(i.cierre.promedio*100)/100).replace(".",","):""])];
   bajar(`Acta_FisicaI_${safe(m.id)}.csv`,"\ufeff"+rows.map(r=>r.map(q).join(";")).join("\r\n"),$("#acta-err"))});
 
 /* ───────── ciclo ───────── */
 function render(){renderEstudiante();renderTribunal();renderActa()}
 addEventListener("claude:export",e=>{const m=cache.mesas[$("#a-mesa").value];if(!m)return;
-  e.detail.setRows("#acta-doc",Object.values(cache.inscripciones).filter(i=>i.mesa===m.id).map(i=>({Legajo:i.legajo,Estudiante:i.apellido+", "+i.nombre,"Tarjetas extraídas":i.tarjetas.join(", "),Defendida:i.elegida||"",Nota:i.cierre?.nota??"",Resultado:i.cierre?.resultado||"Pendiente"})))});
-route();escala(0);render();boot();
+  e.detail.setRows("#acta-doc",Object.values(cache.inscripciones).filter(i=>i.mesa===m.id).map(i=>({Legajo:i.legajo,Estudiante:i.apellido+", "+i.nombre,"Tarjetas asignadas":(i.tarjetas||[]).join(", "),Tema:i.elegida||"",Nota:i.cierre?.nota??"",Resultado:i.cierre?.resultado||"Pendiente"})))});
+route();renderProtocolo();renderBanco();escala("#escala",0);render();boot();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#f-legajo,#f-apellido,#f-nombre,#f-dni,#f-correo,#m-fecha,#m-hora,#m-llamado,#m-aula,#m-aprob,#m-trib,#m-nb,#e-obs').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#f-legajo,#f-apellido,#f-nombre,#f-dni,#f-correo,#f-adec,#m-fecha,#m-hora,#m-llamado,#m-aula,#m-aprob,#m-vhoras,#m-trib,#m-nb,#m-cons,#e-obs,#e-crit-t').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
