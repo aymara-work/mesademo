@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa de examen oral · Física I</title>
+<meta name="claude:search" content="Sistema de mesa de examen final oral integrador de Física I. El estudiante se inscribe, el sistema sortea dos tarjetas de ejes distintos del banco oficial, elige una de forma definitiva y recibe las preguntas guía con un instructivo para prepararse con inteligencia artificial. El tribunal califica con la rúbrica institucional por profesor, consolida la nota y genera la ficha individual y el acta de la mesa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e9eaec,#141517);--paper:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#ecedef);
+--mut:light-dark(#5b5f66,#a2a6ad);--line:light-dark(#cfd2d6,#33363b);--soft:light-dark(#f4f5f6,#222428);
+--acc:#ff4f00;--acc-ink:light-dark(#c23c00,#ff7a3d);--ok:light-dark(#1f6b3a,#6cc48b);--bad:light-dark(#a31b1b,#ef7d7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px);letter-spacing:-.02em}
+h2{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.01em}
+h3{font-size:18px}
+p{margin:.4em 0}
+a{color:var(--acc-ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:90px;resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-weight:500}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sm{min-height:36px;padding:6px 14px;font-size:14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{background:#111214;color:#ecedef}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:14px}
+.brand{font-size:14px;line-height:1.3;color:#a2a6ad}
+.brand b{display:block;color:#fff;font-weight:500;font-size:15px}
+nav.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.tabs a{color:#cfd2d6;text-decoration:none;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav.tabs a[aria-current=page]{background:#fff;color:#111214}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.hero{padding:36px 0 18px}
+.hero p.lead{max-width:62ch;color:var(--mut);font-size:17px}
+/* escala del circuito */
+.scale{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:26px 0 8px;padding-top:26px}
+.scale::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--ink)}
+.tick{position:relative;padding-right:10px}
+.tick::before{content:"";position:absolute;top:-23px;left:0;width:2px;height:14px;background:var(--ink)}
+.tick b{display:block;font-weight:500;font-size:15px}
+.tick span{font-size:13px;color:var(--mut);display:block;line-height:1.35}
+.tick.on::after{content:"";position:absolute;top:-28px;left:-6px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:11px solid var(--acc)}
+.tick.on b{color:var(--acc-ink)}
+.tick.done b::before{content:"✓ ";color:var(--ok)}
+@media(max-width:700px){.scale{grid-template-columns:minmax(0,1fr);padding-top:0;gap:10px;border-left:2px solid var(--ink);padding-left:16px}.scale::before{display:none}.tick::before{top:9px;left:-23px;width:12px;height:2px}.tick.on::after{top:2px;left:-34px;border:7px solid transparent;border-left:11px solid var(--acc);border-right:0}}
+main{padding-bottom:60px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.note{font-size:14px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp{flex:1}
+.banner{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);margin-top:14px}
+.err{color:var(--bad)}
+/* tarjeta */
+.card{--f:#45709C;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .band{background:var(--f);color:#fff;padding:12px 18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.card .band .cod{font-size:22px;font-weight:600;letter-spacing:.01em}
+.card .band .eje{font-size:14px;opacity:.92}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:21px}
+.sit{border-left:3px solid var(--f);padding-left:12px;font-size:15.5px}
+.temas{display:flex;flex-wrap:wrap;gap:6px}
+.temas span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mut)}
+.card .act{padding:0 18px 18px}
+.card.chosen{outline:3px solid var(--acc);outline-offset:-1px}
+.card.dim{opacity:.55}
+ol.pg{margin:0;padding-left:0;list-style:none;counter-reset:q;display:grid;gap:12px}
+ol.pg li{counter-increment:q;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px}
+ol.pg li::before{content:counter(q);width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:14px;font-weight:500}
+.crit{font-size:12.5px;color:var(--mut);display:block}
+.integ{border:1.5px dashed var(--acc);border-radius:10px;padding:12px 14px;font-size:15px}
+.steps{counter-reset:s;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;padding-left:44px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:14px}
+.steps b{font-weight:500}
+.prompt{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.prompt pre{margin:0;padding:16px;white-space:pre-wrap;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:340px;overflow:auto}
+.prompt .bar{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.prompt .bar b{font-weight:500}
+/* tablas */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;font-size:13px;color:var(--mut)}
+tr.sel td{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover td{background:var(--soft)}
+.pill{font-size:12.5px;border-radius:999px;padding:2px 9px;border:1px solid var(--line);white-space:nowrap;display:inline-block}
+.pill.ok{color:var(--ok);border-color:currentColor}.pill.bad{color:var(--bad);border-color:currentColor}.pill.acc{color:var(--acc-ink);border-color:currentColor}
+.codes b{color:var(--acc-ink);font-weight:600}
+/* rúbrica */
+.rub{display:grid;gap:12px}
+.rcrit{display:grid;grid-template-columns:minmax(0,190px) repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.rcrit .nm{font-weight:500;font-size:15px}
+.rcrit .nm small{display:block;color:var(--mut);font-weight:400}
+.lv{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--paper);cursor:pointer;text-align:left;font-size:13.5px;line-height:1.35;min-height:44px}
+.lv b{display:flex;justify-content:space-between;font-weight:500;font-size:14px;margin-bottom:3px}
+.lv[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--paper));box-shadow:inset 0 0 0 1px var(--acc)}
+@media(max-width:760px){.rcrit{grid-template-columns:minmax(0,1fr)}}
+.total{font-size:40px;font-weight:500;line-height:1}
+.kpis{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end}
+.kpis div span{display:block;font-size:13px;color:var(--mut)}
+dialog{border:1px solid var(--line);border-radius:14px;padding:24px;max-width:520px;width:calc(100% - 32px);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111214;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;z-index:9;max-width:calc(100% - 32px)}
+.hidden{display:none!important}
+.sheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:28px;font-size:14px}
+.sheet table{font-size:13.5px}.sheet th{color:#555}.sheet th,.sheet td{border-color:#ccc}
+.sheet h1{font-size:20px;font-weight:600}.sheet h2{font-size:15px;font-weight:600;margin:16px 0 6px}.sheet .cab{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}.sheet .cab small{display:block;color:#444;font-size:12.5px}
+.firmas{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:28px;margin-top:40px}
+.firmas div{border-top:1px solid #111;padding-top:6px;font-size:12.5px;text-align:center}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.flip{animation:in .5s ease both}.flip+.flip{animation-delay:.15s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><b>Física I · Mesa de examen oral integrador</b>UTN Facultad Regional San Rafael · Departamento de Materias Básicas</div>
+  <nav class="tabs" aria-label="Vistas">
+    <a href="#estudiante">Estudiante</a>
+    <a href="#tribunal">Tribunal</a>
+    <a href="#acta">Acta de la mesa</a>
+  </nav>
+  <span class="chip" id="modo">Conectando…</span>
+</div></header>
+
+<main class="wrap">
+
+<!-- ═════════ ESTUDIANTE ═════════ -->
+<section id="v-estudiante" class="view">
+  <div class="hero">
+    <h1>Inscribite, recibí tus dos tarjetas y elegí cuál defender</h1>
+    <p class="lead">El sistema sortea dos tarjetas de ejes distintos del Banco Oficial de 53 tarjetas. Elegís una, la elección queda registrada y no se puede cambiar, y desde ese momento tenés las preguntas guía y un instructivo para preparar la defensa oral.</p>
+    <div class="scale" id="escala"></div>
+  </div>
+
+  <div class="panel">
+    <div class="row"><h2>1. Inscripción a la mesa</h2></div>
+    <p class="note">En la implementación institucional estos datos llegan del usuario de Moodle del estudiante; acá se completan a mano para la demostración.</p>
+    <div class="fields" style="margin-top:12px">
+      <div><label for="f-legajo">Legajo</label><input id="f-legajo" inputmode="numeric" autocomplete="off"></div>
+      <div><label for="f-apellido">Apellido</label><input id="f-apellido" autocomplete="off"></div>
+      <div><label for="f-nombre">Nombre</label><input id="f-nombre" autocomplete="off"></div>
+      <div><label for="f-dni">DNI</label><input id="f-dni" inputmode="numeric" autocomplete="off"></div>
+      <div><label for="f-correo">Correo institucional</label><input id="f-correo" type="email" autocomplete="off"></div>
+      <div><label for="f-mesa">Mesa</label><select id="f-mesa"></select></div>
+    </div>
+    <p class="note" id="mesa-info" style="margin-top:10px"></p>
+    <div class="row" style="margin-top:12px">
+      <button class="btn acc" id="b-inscribir">Inscribirme y sortear tarjetas</button>
+      <button class="btn ghost" id="b-consultar">Ya me inscribí: ver mi tarjeta</button>
+      <span class="note err" id="ins-err"></span>
+    </div>
+  </div>
+
+  <div id="sorteo" class="hidden">
+    <div class="panel">
+      <div class="row"><h2 id="sorteo-tit">2. Tus dos tarjetas</h2><span class="sp"></span><span class="note" id="sorteo-meta"></span></div>
+      <p class="note" id="sorteo-txt">Leé las dos situaciones con atención. Elegí la que puedas modelizar con más solidez: la elección es definitiva.</p>
+      <div class="grid2" id="par" style="margin-top:14px"></div>
+    </div>
+  </div>
+
+  <div id="prep" class="hidden">
+    <div class="panel">
+      <div class="row"><h2>3. Preparación de la defensa</h2><span class="sp"></span><button class="btn ghost sm" id="b-comprobante">Descargar comprobante</button></div>
+      <div class="grid2" style="margin-top:16px">
+        <div id="prep-card"></div>
+        <div>
+          <h3 style="margin-bottom:12px">Preguntas guía del tribunal</h3>
+          <ol class="pg" id="prep-pg"></ol>
+          <div class="integ" style="margin-top:16px"><b style="font-weight:500">Pregunta integradora.</b> Además de las preguntas guía, el tribunal te va a hacer al menos una pregunta de un eje distinto al de tu tarjeta. Repasá cómo se vincula tu situación con el resto del programa.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Cómo prepararte para el examen oral</h2>
+      <p class="note">La inteligencia artificial se usa para encontrar lo que todavía no sabés explicar, no para que responda por vos. En la mesa exponés sin apoyo.</p>
+      <ol class="steps" style="margin-top:16px" id="instructivo"></ol>
+      <div id="nb-link" class="banner hidden"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="prompt"><div class="bar"><b>Prompt A · NotebookLM</b><span class="note">evaluar tu grabación</span><span class="sp"></span><button class="btn ghost sm" data-copy="pA">Copiar</button></div><pre id="pA"></pre></div>
+      <div class="prompt"><div class="bar"><b>Prompt B · ChatGPT modo voz</b><span class="note">simular la entrevista</span><span class="sp"></span><button class="btn ghost sm" data-copy="pB">Copiar</button></div><pre id="pB"></pre></div>
+    </div>
+    <div class="prompt" style="margin-top:18px"><div class="bar"><b>Fuente para NotebookLM · texto de tu tarjeta</b><span class="sp"></span><button class="btn ghost sm" data-copy="pF">Copiar</button></div><pre id="pF"></pre></div>
+  </div>
+</section>
+
+<!-- ═════════ TRIBUNAL ═════════ -->
+<section id="v-tribunal" class="view hidden">
+  <div class="hero">
+    <h1>Tribunal examinador</h1>
+    <p class="lead">Cada profesor del tribunal califica con la rúbrica institucional. El sistema consolida los puntajes, propone la nota y, una vez asentada, la registra en la Ficha Individual FI-F1-01 y en el acta de la mesa.</p>
+  </div>
+  <div class="panel">
+    <div class="fields">
+      <div><label for="t-mesa">Mesa</label><select id="t-mesa"></select></div>
+      <div><label for="t-prof">Califico como</label><select id="t-prof"></select></div>
+    </div>
+    <p class="note" id="t-mesa-info" style="margin-top:10px"></p>
+    <details style="margin-top:12px" id="d-mesa">
+      <summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">Crear una mesa nueva</summary>
+      <div class="fields" style="margin-top:10px">
+        <div><label for="m-fecha">Fecha</label><input id="m-fecha" type="date"></div>
+        <div><label for="m-hora">Hora</label><input id="m-hora" type="time" value="08:00"></div>
+        <div><label for="m-llamado">Turno y llamado</label><input id="m-llamado" placeholder="Febrero-marzo 2027 · 1.er llamado"></div>
+        <div><label for="m-aula">Aula</label><input id="m-aula"></div>
+        <div><label for="m-aprob">Nota mínima de aprobación</label><input id="m-aprob" type="number" min="1" max="10" value="6"></div>
+      </div>
+      <div class="fields" style="margin-top:12px">
+        <div style="grid-column:1/-1"><label for="m-trib">Tribunal: un profesor por línea, el primero preside (mínimo 2, habitual 3 a 5)</label><textarea id="m-trib"></textarea></div>
+        <div style="grid-column:1/-1"><label for="m-nb">Enlace al cuaderno de NotebookLM de la cátedra (opcional)</label><input id="m-nb" type="url" placeholder="https://notebooklm.google.com/…"></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="b-mesa">Crear mesa</button><span class="note err" id="mesa-err"></span></div>
+    </details>
+  </div>
+
+  <div class="panel">
+    <div class="row"><h2>Inscriptos</h2><span class="sp"></span><span class="note" id="t-count"></span></div>
+    <div class="scroll" style="margin-top:10px">
+      <table class="stack" id="t-lista"><thead><tr><th>Legajo</th><th>Estudiante</th><th>Tarjetas extraídas</th><th>Defiende</th><th>Estado</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div id="eval" class="hidden">
+    <div class="panel">
+      <div class="row"><h2 id="e-tit"></h2><span class="sp"></span><span class="note" id="e-meta"></span></div>
+      <div class="grid2" style="margin-top:16px">
+        <div id="e-card"></div>
+        <div>
+          <h3 style="margin-bottom:12px">Preguntas guía</h3>
+          <ol class="pg" id="e-pg"></ol>
+          <div class="integ" style="margin-top:16px" id="e-int"></div>
+          <p class="note" style="margin-top:12px" id="e-otra"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row"><h2>Rúbrica institucional</h2><span class="sp"></span><span class="note" id="e-quien"></span></div>
+      <p class="note">Seleccioná un nivel por criterio. Puntajes de referencia: Excelente, Adecuado, Insuficiente.</p>
+      <div class="rub" id="e-rub" style="margin-top:14px"></div>
+      <div style="margin-top:14px"><label for="e-obs">Observaciones del profesor</label><textarea id="e-obs"></textarea></div>
+      <div class="row" style="margin-top:14px">
+        <div class="kpis"><div><span>Mi puntaje</span><b class="total" id="e-mi">–</b></div></div>
+        <span class="sp"></span><span class="note err" id="e-err"></span>
+        <button class="btn" id="b-guardar">Guardar mi calificación</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Consolidación del tribunal</h2>
+      <div class="scroll" style="margin-top:12px"><table id="e-cons"></table></div>
+      <div class="row" style="margin-top:18px;align-items:flex-end">
+        <div class="kpis">
+          <div><span>Promedio del tribunal</span><b class="total" id="e-prom">–</b></div>
+          <div><span>Nota propuesta</span><b class="total" id="e-prop">–</b></div>
+        </div>
+        <span class="sp"></span>
+        <div style="width:130px"><label for="e-nota">Nota definitiva</label><input id="e-nota" type="number" min="1" max="10" step="1"></div>
+        <label style="display:flex;gap:8px;align-items:center;min-height:44px;margin:0;color:var(--ink)"><input type="checkbox" id="e-aus" style="width:20px;min-height:20px"> Ausente</label>
+      </div>
+      <p class="note" id="e-aviso" style="margin-top:10px"></p>
+      <div class="row" style="margin-top:12px">
+        <button class="btn acc" id="b-asentar">Asentar en acta</button>
+        <button class="btn ghost" id="b-ficha">Descargar Ficha FI-F1-01</button>
+        <button class="btn ghost" id="b-ver-ficha">Ver ficha</button>
+        <span class="note err" id="a-err"></span>
+      </div>
+      <div id="ficha-prev" class="hidden" style="margin-top:16px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ACTA ═════════ -->
+<section id="v-acta" class="view hidden">
+  <div class="hero">
+    <h1>Acta de examen oral</h1>
+    <p class="lead">Registro de la mesa con las tarjetas extraídas, la tarjeta defendida y la calificación asentada de cada estudiante. Se descarga para imprimir y firmar, y en CSV para la carga en el sistema de gestión académica.</p>
+  </div>
+  <div class="panel">
+    <div class="row">
+      <div style="min-width:260px;flex:1;max-width:420px"><label for="a-mesa">Mesa</label><select id="a-mesa"></select></div>
+      <span class="sp"></span>
+      <button class="btn" id="b-acta">Descargar acta para imprimir</button>
+      <button class="btn ghost" id="b-csv">Descargar CSV</button>
+    </div>
+    <p class="note err" id="acta-err"></p>
+  </div>
+  <div id="acta-doc"></div>
+</section>
+
+</main>
+
+<dialog id="dlg">
+  <h2 style="font-size:22px">¿Confirmás tu elección?</h2>
+  <p id="dlg-txt" style="margin-top:12px"></p>
+  <p class="note">La elección queda registrada con fecha y hora y no se puede modificar.</p>
+  <div class="row" style="margin-top:18px;justify-content:flex-end">
+    <button class="btn ghost" id="dlg-no">Volver</button>
+    <button class="btn acc" id="dlg-si">Confirmar elección</button>
+  </div>
+</dialog>
+
+<script src="cards.js"></script>
+<script>
+{
+/* ───────── datos y utilidades ───────── */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CARD=Object.fromEntries(TARJETAS.map(t=>[t.id,t]));
+const PTS={conceptual:{E:4,A:3,I:1},modelizacion:{E:3,A:2,I:.5},integracion:{E:2,A:1,I:0},comunicacion:{E:1,A:.5,I:0}};
+const NIV={E:"Excelente",A:"Adecuado",I:"Insuficiente"};
+const CRITN=Object.fromEntries(RUBRICA.map(c=>[c.id,c.criterio]));
+const LETRAS=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez"];
+const dark=()=>matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light"||document.documentElement.dataset.theme==="dark";
+const famColor=t=>{const f=FAMILIAS[EJES[t.eje].familia];return dark()?f.oscuro:f.claro};
+const ejeTxt=t=>t.eje==="T"?"Transversal · integra ejes "+(t.integra||[]).join(", "):"Eje "+t.eje+" · "+EJES[t.eje].nombre;
+const fmt=n=>(Math.round(n*100)/100).toLocaleString("es-AR");
+const fdt=iso=>{if(!iso)return"";const d=new Date(iso);return d.toLocaleString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})};
+const fecha=m=>new Date(m.fecha+"T"+(m.hora||"08:00")+":00");
+const cierre=m=>new Date(fecha(m).getTime()-72*3600e3);
+const fLarga=m=>fecha(m).toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · "+(m.hora||"")+" h";
+const safe=s=>String(s).replace(/[^A-Za-z0-9-]/g,"");
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+let toastT;const toast=m=>{let el=$(".toast");if(!el){el=document.createElement("div");el.className="toast";document.body.append(el)}el.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),3500)};
+
+/* ───────── almacenamiento: base compartida o modo local ───────── */
+const COLS=["mesas","inscripciones","evaluaciones"];
+const cache={mesas:{},inscripciones:{},evaluaciones:{}};
+let db=null,mode="connecting";
+const LSK="fisica1-mesa-oral-v1";
+const lsLoad=()=>{try{return JSON.parse(localStorage.getItem(LSK)||"null")}catch(e){return null}};
+const lsSave=()=>{try{localStorage.setItem(LSK,JSON.stringify(cache))}catch(e){}};
+async function put(col,id,obj){
+  if(mode==="db"){
+    try{await db.doc(col+"/"+id).set(obj);cache[col][id]=obj}
+    catch(e){const snap=JSON.parse(JSON.stringify(cache));mode="fallback";goLocal("Esta cuenta no tiene permiso para guardar en la base compartida. Los datos quedan en este navegador.");COLS.forEach(c=>cache[c]={...snap[c],...cache[c]});cache[col][id]=obj;lsSave();toast("Sin permiso de escritura en la base compartida: se continúa en modo demostración local.")}
+  }
+  else{cache[col][id]=obj;lsSave()}
+  render();
+}
+async function getFresh(col,id){
+  if(mode==="db"){const s=await db.doc(col+"/"+id).get();return s.exists?s.data():null}
+  return cache[col][id]||null;
+}
+function seedLocal(){
+  const d=new Date();d.setDate(d.getDate()+20);
+  const f=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const id="M-"+f.replace(/-/g,"")+"-0800";
+  cache.mesas[id]={id,fecha:f,hora:"08:00",llamado:"Mesa de ejemplo",aula:"Aula 12",aprob:6,
+    tribunal:["Profesor titular","Profesor asociado","Profesor adjunto"],notebook:"",creada:new Date().toISOString(),ejemplo:true};
+  const ej=[["1001","Ejemplo","Estudiante A","T-07","T-22","T-07"],["1002","Ejemplo","Estudiante B","T-13","T-48","T-48"]];
+  ej.forEach(([leg,ap,no,a,b,el])=>{const iid=id+"__"+leg;cache.inscripciones[iid]={id:iid,mesa:id,legajo:leg,apellido:ap,nombre:no,dni:"",correo:"",tarjetas:[a,b],elegida:el,sorteo:new Date().toISOString(),eleccion:new Date().toISOString(),ejemplo:true}});
+  lsSave();
+}
+function goLocal(why){
+  if(mode==="local")return;
+  mode="local";db=null;
+  const s=lsLoad();if(s)COLS.forEach(c=>cache[c]=s[c]||{});
+  if(!Object.keys(cache.mesas).length)seedLocal();
+  $("#modo").textContent="Modo demostración local";
+  $("#modo").title=why||"Los datos quedan guardados solo en este navegador.";
+  render();
+}
+async function boot(){
+  const timer=setTimeout(()=>goLocal("No se pudo conectar con la base compartida. Los datos quedan en este navegador."),10000);
+  let d=null;
+  try{d=await window.claude?.use?.("db")}catch(e){}
+  if(!d||mode==="local"){clearTimeout(timer);goLocal(window.claude?undefined:"Versión estática: inscripciones y calificaciones quedan guardadas en este navegador.");if(!window.claude)$("#modo").textContent="Datos en este navegador";return}
+  db=d;let first=0;
+  COLS.forEach(c=>{
+    db.collection(c).onSnapshot(snap=>{
+      clearTimeout(timer);
+      if(mode!=="db"&&mode!=="connecting")return;
+      mode="db";
+      $("#modo").textContent="Base compartida";$("#modo").title="Inscripciones y calificaciones guardadas en la base compartida del sistema.";
+      const o={};snap.docs.forEach(x=>{const v=x.data();o[v.id||x.id]=v});cache[c]=o;
+      if(++first>=COLS.length||first>3)render();else render();
+    },err=>{clearTimeout(timer);goLocal("La base compartida no respondió: "+(err?.message||"")+". Los datos quedan en este navegador.")});
+  });
+}
+
+/* ───────── navegación ───────── */
+const VIEWS=["estudiante","tribunal","acta"];
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"estudiante";
+  VIEWS.forEach(x=>{$("#v-"+x).classList.toggle("hidden",x!==v)});
+  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+}
+addEventListener("hashchange",route);
+
+/* ───────── render de tarjeta ───────── */
+function cardHTML(t,opts={}){
+  return `<article class="card ${opts.cls||""}" style="--f:${famColor(t)}">
+    <div class="band"><span class="cod">${esc(t.id)}</span><span class="eje">${esc(ejeTxt(t))}</span></div>
+    <div class="body"><h3>${esc(t.titulo)}</h3><p class="sit">${esc(t.situacion)}</p>
+    <div class="temas">${t.temas.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>
+    ${opts.btn?`<div class="act">${opts.btn}</div>`:""}</article>`;
+}
+const pgHTML=t=>t.preguntas.map(p=>`<li><div><span class="crit">${esc(CRITN[p.c]||p.c)}</span>${esc(p.t)}</div></li>`).join("");
+
+/* ───────── ESTUDIANTE ───────── */
+let insActual=null;
+const mesasOrden=()=>Object.values(cache.mesas).sort((a,b)=>fecha(a)-fecha(b));
+function fillMesaSelect(sel,{soloAbiertas=false}={}){
+  const cur=sel.value;const ms=mesasOrden();
+  sel.innerHTML=ms.length?ms.map(m=>{const ab=new Date()<cierre(m);return `<option value="${esc(m.id)}">${esc(fecha(m).toLocaleDateString("es-AR"))} · ${esc(m.llamado||"Mesa")}${soloAbiertas&&!ab?" (inscripción cerrada)":""}</option>`}).join(""):`<option value="">No hay mesas cargadas</option>`;
+  if(ms.some(m=>m.id===cur))sel.value=cur;
+}
+function escala(paso){
+  const S=[["Inscripción y sorteo","dos tarjetas de ejes distintos"],["Elección","una tarjeta, fija"],["Preparación","preguntas guía e IA"],["Mesa oral","exposición y entrevista"],["Calificación","rúbrica, ficha y acta"]];
+  $("#escala").innerHTML=S.map(([b,s],i)=>`<div class="tick ${i===paso?"on":i<paso?"done":""}"><b>${b}</b><span>${s}</span></div>`).join("");
+}
+function renderEstudiante(){
+  fillMesaSelect($("#f-mesa"),{soloAbiertas:true});
+  const m=cache.mesas[$("#f-mesa").value];
+  $("#mesa-info").innerHTML=m?`${esc(fLarga(m))}${m.aula?" · "+esc(m.aula):""}. Inscripción y sorteo hasta el ${esc(fdt(cierre(m).toISOString()))} (72 horas antes del examen).`:"";
+  if(insActual){const fresh=cache.inscripciones[insActual.id];if(fresh)insActual=fresh}
+  const i=insActual;
+  $("#sorteo").classList.toggle("hidden",!i);
+  $("#prep").classList.toggle("hidden",!(i&&i.elegida));
+  if(!i){escala(0);return}
+  escala(i.elegida?(i.cierre?4:2):1);
+  const [a,b]=i.tarjetas.map(x=>CARD[x]);
+  $("#sorteo-meta").textContent="Sorteo: "+fdt(i.sorteo)+(i.eleccion?" · Elección: "+fdt(i.eleccion):"");
+  $("#sorteo-tit").textContent=i.elegida?"2. Tarjetas extraídas":"2. Tus dos tarjetas";
+  $("#sorteo-txt").textContent=i.elegida?`Elegiste ${i.elegida}. La elección quedó registrada y es definitiva.`:"Leé las dos situaciones con atención. Elegí la que puedas modelizar con más solidez: la elección es definitiva.";
+  $("#par").innerHTML=[a,b].map(t=>cardHTML(t,{cls:"flip "+(i.elegida?(i.elegida===t.id?"chosen":"dim"):""),btn:i.elegida?(i.elegida===t.id?`<span class="pill acc">Tarjeta elegida</span>`:""):`<button class="btn" data-elegir="${esc(t.id)}">Elegir ${esc(t.id)}</button>`})).join("");
+  if(i.elegida)renderPrep(i);
+}
+function renderPrep(i){
+  const t=CARD[i.elegida],m=cache.mesas[i.mesa];
+  $("#prep-card").innerHTML=cardHTML(t);
+  $("#prep-pg").innerHTML=pgHTML(t);
+  const otros=t.eje==="T"?"de otros ejes del programa":"de un eje distinto de "+EJES[t.eje].nombre;
+  $("#instructivo").innerHTML=[
+    ["Leé la situación y modelizala.","Identificá el sistema, las magnitudes, las leyes que intervienen y las hipótesis simplificatorias. Anotá qué dejarías afuera del modelo y por qué."],
+    ["Armá tu exposición inicial.","Ordenala así: situación, modelo, hipótesis, ecuaciones, resultado y su interpretación física. Explicá con tus palabras; no memorices un texto."],
+    ["Respondé por escrito las preguntas guía.","Con esquemas, diagramas de cuerpo libre, ecuaciones y unidades verificadas. Marcá las que te cuesta justificar."],
+    ["Grabate con la webcam.","Usá la cámara de la computadora o del celular. Exponé y respondé en voz alta las preguntas guía como si estuvieras frente al tribunal, mostrando la hoja o el pizarrón cuando plantees ecuaciones."],
+    ["Pedile a NotebookLM que evalúe tu grabación.","Creá un cuaderno, cargá como fuentes el texto de tu tarjeta (abajo), tus apuntes de la cátedra y el audio de la grabación. Si el video no se acepta, subí el audio o la transcripción. Pegá el prompt A en el chat del cuaderno."],
+    ["Simulá la entrevista con ChatGPT en modo voz.","Pegá el prompt B, activá el modo voz y respondé hablando. La IA repregunta como el tribunal y al final te devuelve el nivel estimado por criterio de la rúbrica."],
+    ["Corregí y volvé a grabar.","Trabajá sobre lo que te marcaron y repetí la grabación hasta que puedas defender cada hipótesis sin leer."],
+    ["Prepará la pregunta integradora.","Repasá cómo se vincula tu situación con contenidos "+otros+". El tribunal no te la anticipa."]
+  ].map(([b,s])=>`<li><b>${esc(b)}</b> ${esc(s)}</li>`).join("");
+  const nb=m&&/^https:\/\//.test(m.notebook||"")?m.notebook:"";
+  $("#nb-link").classList.toggle("hidden",!nb);
+  if(nb)$("#nb-link").innerHTML=`La cátedra publicó un cuaderno de NotebookLM con el material de estudio. <a href="${esc(nb)}" target="_blank" rel="noopener">Abrir el cuaderno de la cátedra</a>. Podés hacer una copia y sumarle tu grabación.`;
+  const pg=t.preguntas.map((p,k)=>`${k+1}. ${p.t}`).join("\n");
+  $("#pF").textContent=`EXAMEN FINAL ORAL INTEGRADOR · FÍSICA I · UTN FRSR
+Tarjeta ${t.id} · ${t.titulo}
+${ejeTxt(t)}
+
+Situación física:
+${t.situacion}
+
+Temas del programa: ${t.temas.join("; ")}.
+
+Resultados de aprendizaje:
+${t.resultados.map(r=>"- "+r).join("\n")}
+
+Preguntas guía del tribunal:
+${pg}
+
+Rúbrica institucional (puntaje máximo):
+- Comprensión conceptual (4): explica y fundamenta correctamente los principios y leyes físicas.
+- Modelización física (3): identifica variables, hipótesis y simplificaciones.
+- Integración temática (2): relaciona distintas unidades del programa.
+- Comunicación técnica (1): utiliza lenguaje científico y vocabulario técnico adecuado.`;
+  $("#pA").textContent=`Actuá como tribunal examinador de un examen final oral de Física I de ingeniería (UTN). En las fuentes de este cuaderno están mi tarjeta de examen ${t.id} «${t.titulo}», mis apuntes de la cátedra y la grabación de mi ensayo de exposición.
+
+Evaluá la grabación así:
+1. Para cada una de las preguntas guía de la tarjeta, citá brevemente lo que dije y decime si es correcto, incompleto o incorrecto.
+2. Señalá errores conceptuales, hipótesis que usé sin explicitar, ecuaciones mal planteadas, magnitudes sin unidades y términos técnicos mal usados.
+3. No me des la respuesta correcta completa: para cada falla, hacéme una repregunta que me obligue a corregirla y decime qué fuente del cuaderno consultar.
+4. Asigná un nivel (Excelente, Adecuado o Insuficiente) a cada criterio de la rúbrica de la tarjeta, con una oración de fundamento.
+5. Terminá con las tres cosas que tengo que practicar antes del examen, en orden de prioridad.
+
+Basate solo en las fuentes del cuaderno. Si algo de lo que dije no se puede verificar con ellas, indicalo.`;
+  $("#pB").textContent=`Vas a simular el tribunal de un examen final oral de Física I de ingeniería (UTN). Hablamos en español rioplatense.
+
+Mi tarjeta es ${t.id} «${t.titulo}».
+Situación: ${t.situacion}
+
+Preguntas guía:
+${pg}
+
+Reglas de la simulación:
+- Primero pedime que exponga la situación con mi modelo. Escuchá sin interrumpir.
+- Después hacé las preguntas guía de a una y esperá mi respuesta antes de seguir.
+- Si soy impreciso, si no justifico una hipótesis o si omito unidades, repreguntá como lo haría un profesor exigente. Pedime que dicte las ecuaciones que planteo.
+- No me des las respuestas ni me corrijas durante la entrevista.
+- Al final hacé una pregunta integradora sobre un contenido ${otros}, relacionada con esta situación.
+- Cuando diga "fin", dame la devolución: nivel estimado (Excelente, Adecuado o Insuficiente) en comprensión conceptual, modelización física, integración temática y comunicación técnica, con un fundamento breve para cada uno, y los errores que tengo que corregir.`;
+}
+function datosForm(){return{legajo:$("#f-legajo").value.trim(),apellido:$("#f-apellido").value.trim(),nombre:$("#f-nombre").value.trim(),dni:$("#f-dni").value.trim(),correo:$("#f-correo").value.trim(),mesa:$("#f-mesa").value}}
+function sortear(){
+  const a=TARJETAS[rnd(TARJETAS.length)];
+  const pool=TARJETAS.filter(t=>t.eje!==a.eje);
+  const b=pool[rnd(pool.length)];
+  return rnd(2)?[a.id,b.id]:[b.id,a.id];
+}
+$("#b-inscribir").addEventListener("click",async()=>{
+  const d=datosForm();const e=$("#ins-err");e.textContent="";
+  if(mode==="connecting"){e.textContent="Esperá a que se conecte el sistema.";return}
+  if(!d.mesa){e.textContent="No hay una mesa seleccionada.";return}
+  if(!/^\d{3,7}$/.test(d.legajo)){e.textContent="Ingresá un legajo numérico.";return}
+  if(!d.apellido||!d.nombre){e.textContent="Completá apellido y nombre.";return}
+  const m=cache.mesas[d.mesa];
+  const id=safe(d.mesa)+"__"+safe(d.legajo);
+  try{
+    const ex=await getFresh("inscripciones",id);
+    if(ex){insActual=ex;render();toast("Ya estabas inscripto en esta mesa: estas son tus tarjetas.");$("#sorteo").scrollIntoView({behavior:"smooth"});return}
+    if(new Date()>=cierre(m)){e.textContent="La inscripción a esta mesa cerró 72 horas antes del examen.";return}
+    const obj={id,...d,tarjetas:sortear(),elegida:null,sorteo:new Date().toISOString(),eleccion:null};
+    await put("inscripciones",id,obj);insActual=obj;render();
+    $("#sorteo").scrollIntoView({behavior:"smooth"});
+  }catch(err){e.textContent="No se pudo registrar la inscripción: "+(err?.message||err)}
+});
+$("#b-consultar").addEventListener("click",async()=>{
+  const d=datosForm();const e=$("#ins-err");e.textContent="";
+  const id=safe(d.mesa)+"__"+safe(d.legajo);
+  try{const ex=await getFresh("inscripciones",id);
+    if(!ex){e.textContent="No hay una inscripción con ese legajo en la mesa seleccionada.";return}
+    insActual=ex;["apellido","nombre","dni","correo"].forEach(k=>{if(ex[k])$("#f-"+k).value=ex[k]});render();$("#sorteo").scrollIntoView({behavior:"smooth"});
+  }catch(err){e.textContent=String(err?.message||err)}
+});
+let pendiente=null;
+$("#par").addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-elegir]");if(!b)return;
+  pendiente=b.dataset.elegir;const t=CARD[pendiente];
+  $("#dlg-txt").textContent=`Vas a defender la tarjeta ${t.id}, «${t.titulo}».`;
+  $("#dlg").showModal();
+});
+$("#dlg-no").addEventListener("click",()=>$("#dlg").close());
+$("#dlg-si").addEventListener("click",async()=>{
+  $("#dlg").close();if(!insActual||!pendiente)return;
+  try{
+    const ex=await getFresh("inscripciones",insActual.id);
+    if(ex&&ex.elegida){insActual=ex;render();toast("La elección ya estaba registrada.");return}
+    const obj={...(ex||insActual),elegida:pendiente,eleccion:new Date().toISOString()};
+    await put("inscripciones",obj.id,obj);insActual=obj;render();
+    $("#prep").scrollIntoView({behavior:"smooth"});
+  }catch(err){toast("No se pudo registrar la elección: "+(err?.message||err))}
+});
+document.addEventListener("click",async ev=>{
+  const b=ev.target.closest("[data-copy]");if(!b)return;
+  try{await navigator.clipboard.writeText($("#"+b.dataset.copy).textContent);b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1800)}
+  catch(e){toast("No se pudo copiar: seleccioná el texto y copialo a mano.")}
+});
+$("#f-mesa").addEventListener("change",()=>{insActual=null;render()});
+
+/* ───────── TRIBUNAL ───────── */
+let selIns=null,miEval={};
+const evalsDe=iid=>Object.values(cache.evaluaciones).filter(e=>e.ins===iid);
+const totEval=e=>Object.keys(PTS).reduce((s,k)=>s+(e.niveles?.[k]?PTS[k][e.niveles[k]]:0),0);
+const completa=e=>Object.keys(PTS).every(k=>e.niveles?.[k]);
+function estadoIns(i,m){
+  if(i.cierre)return i.cierre.ausente?`<span class="pill">Ausente</span>`:`<span class="pill ${i.cierre.nota>=(m?.aprob||6)?"ok":"bad"}">Nota ${i.cierre.nota}</span>`;
+  if(!i.elegida)return`<span class="pill">Sin elegir</span>`;
+  const n=evalsDe(i.id).filter(completa).length;
+  return n?`<span class="pill acc">Calificando ${n}/${m?.tribunal.length||"?"}</span>`:`<span class="pill">Inscripto</span>`;
+}
+function renderTribunal(){
+  fillMesaSelect($("#t-mesa"));
+  const m=cache.mesas[$("#t-mesa").value];
+  const ps=$("#t-prof"),pv=ps.value;
+  ps.innerHTML=m?m.tribunal.map((p,k)=>`<option value="${k}">${esc(p)}${k===0?" · preside":""}</option>`).join(""):"";
+  if(m&&pv!==""&&+pv<m.tribunal.length)ps.value=pv;
+  $("#t-mesa-info").innerHTML=m?`${esc(fLarga(m))}${m.aula?" · "+esc(m.aula):""} · Tribunal de ${m.tribunal.length} profesores · Aprobación con ${esc(m.aprob)}${m.ejemplo?" · Datos de ejemplo":""}`:"Creá una mesa para empezar.";
+  const ins=Object.values(cache.inscripciones).filter(i=>m&&i.mesa===m.id).sort((a,b)=>(a.apellido+a.nombre).localeCompare(b.apellido+b.nombre,"es"));
+  $("#t-count").textContent=ins.length+(ins.length===1?" inscripto":" inscriptos");
+  $("#t-lista tbody").innerHTML=ins.length?ins.map(i=>`<tr class="click ${selIns===i.id?"sel":""}" data-ins="${esc(i.id)}" tabindex="0">
+    <td>${esc(i.legajo)}</td><td>${esc(i.apellido)}, ${esc(i.nombre)}</td>
+    <td class="codes">${i.tarjetas.map(x=>x===i.elegida?`<b>${esc(x)}</b>`:esc(x)).join(" · ")}</td>
+    <td>${i.elegida?esc(i.elegida+" "+CARD[i.elegida].titulo):"–"}</td><td>${estadoIns(i,m)}</td></tr>`).join(""):`<tr><td colspan="5" class="note">Todavía no hay inscriptos en esta mesa.</td></tr>`;
+  if(selIns&&!ins.some(i=>i.id===selIns))selIns=null;
+  renderEval();
+}
+function rubHTML(lock){
+  return RUBRICA.map(c=>`<div class="rcrit"><div class="nm">${esc(c.criterio)}<small>hasta ${c.puntaje} ${c.puntaje===1?"punto":"puntos"}</small></div>
+    ${["E","A","I"].map(l=>`<button type="button" class="lv" data-c="${c.id}" data-l="${l}" aria-pressed="${miEval[c.id]===l}" ${lock?"disabled":""}><b><span>${NIV[l]}</span><span>${fmt(PTS[c.id][l])}</span></b>${esc(c[{E:"excelente",A:"adecuado",I:"insuficiente"}[l]])}</button>`).join("")}</div>`).join("");
+}
+let evalKey="";
+function renderEval(){
+  const i=selIns&&cache.inscripciones[selIns];const m=i&&cache.mesas[i.mesa];
+  $("#eval").classList.toggle("hidden",!i);
+  if(!i)return;
+  const prof=+$("#t-prof").value||0;
+  const eid=i.id+"__p"+prof;
+  const key=eid;
+  if(evalKey!==key){const e=cache.evaluaciones[eid];miEval={...(e?.niveles||{})};$("#e-obs").value=e?.obs||"";evalKey=key}
+  $("#e-tit").textContent=`${i.apellido}, ${i.nombre} · Legajo ${i.legajo}`;
+  $("#e-meta").textContent=`Sorteo ${fdt(i.sorteo)}${i.eleccion?" · Elección "+fdt(i.eleccion):""}`;
+  const t=i.elegida&&CARD[i.elegida];
+  if(!t){$("#e-card").innerHTML=`<p class="note">El estudiante todavía no eligió entre ${esc(i.tarjetas.join(" y "))}. Sin elección registrada, defiende la tarjeta que elija frente al tribunal.</p>`;$("#e-pg").innerHTML="";$("#e-int").textContent="";$("#e-otra").textContent=""}
+  else{
+    $("#e-card").innerHTML=cardHTML(t);
+    $("#e-pg").innerHTML=pgHTML(t);
+    $("#e-int").innerHTML=`<b style="font-weight:500">Pregunta integradora · Eje ${esc(t.integradora.eje)} ${esc(EJES[t.integradora.eje]?.nombre||"")}</b><br>${esc(t.integradora.t)}<br><span class="note">Material reservado al tribunal: el estudiante no la ve.</span>`;
+    const o=CARD[i.tarjetas.find(x=>x!==i.elegida)];
+    $("#e-otra").textContent=`Tarjeta extraída y no elegida: ${o.id} «${o.titulo}» (${ejeTxt(o)}).`;
+  }
+  const lock=!!i.cierre;
+  $("#e-quien").textContent="Califica: "+(m?.tribunal[prof]||"");
+  $("#e-rub").innerHTML=rubHTML(lock);
+  $("#e-obs").disabled=lock;$("#b-guardar").disabled=lock||!t;
+  const mi=Object.keys(PTS).reduce((s,k)=>s+(miEval[k]?PTS[k][miEval[k]]:0),0);
+  $("#e-mi").textContent=Object.keys(miEval).length?fmt(mi):"–";
+  // consolidación
+  const evs=m.tribunal.map((p,k)=>cache.evaluaciones[i.id+"__p"+k]);
+  $("#e-cons").innerHTML=`<thead><tr><th>Criterio</th>${m.tribunal.map(p=>`<th>${esc(p)}</th>`).join("")}<th>Promedio</th></tr></thead><tbody>`+
+    RUBRICA.map(c=>{const vals=evs.map(e=>e?.niveles?.[c.id]?PTS[c.id][e.niveles[c.id]]:null);const ok=vals.filter(v=>v!==null);
+      return`<tr><td>${esc(c.criterio)}</td>${evs.map(e=>`<td>${e?.niveles?.[c.id]?esc(NIV[e.niveles[c.id]])+" · "+fmt(PTS[c.id][e.niveles[c.id]]):"–"}</td>`).join("")}<td>${ok.length?fmt(ok.reduce((a,b)=>a+b,0)/ok.length):"–"}</td></tr>`}).join("")+
+    `<tr><td><b style="font-weight:500">Total</b></td>${evs.map(e=>`<td><b style="font-weight:500">${e&&completa(e)?fmt(totEval(e)):"–"}</b></td>`).join("")}<td></td></tr></tbody>`;
+  const comp=evs.filter(e=>e&&completa(e));
+  const prom=comp.length?comp.reduce((s,e)=>s+totEval(e),0)/comp.length:null;
+  const prop=prom===null?null:Math.max(1,Math.floor(prom+1e-9));
+  $("#e-prom").textContent=prom===null?"–":fmt(prom);
+  $("#e-prop").textContent=prop===null?"–":prop;
+  const notaIn=$("#e-nota");
+  if(lock){notaIn.value=i.cierre.ausente?"":i.cierre.nota;$("#e-aus").checked=!!i.cierre.ausente}
+  else if(notaIn.dataset.for!==i.id){notaIn.value=prop??"";$("#e-aus").checked=false}
+  else if(!notaIn.dataset.touched&&prop!==null)notaIn.value=prop;
+  notaIn.dataset.for=i.id;notaIn.disabled=lock;$("#e-aus").disabled=lock;
+  const tots=comp.map(totEval);const disp=tots.length>1?Math.max(...tots)-Math.min(...tots):0;
+  const avisos=[];
+  if(comp.length<2)avisos.push(`Para asentar hacen falta las calificaciones de al menos dos profesores del tribunal (cargadas: ${comp.length}).`);
+  if(disp>=2)avisos.push(`Hay ${fmt(disp)} puntos de diferencia entre profesores: conviene deliberar antes de asentar.`);
+  if(lock)avisos.unshift(`Asentada el ${fdt(i.cierre.fecha)}${i.cierre.ausente?" como ausente":" con nota "+i.cierre.nota+" ("+LETRAS[i.cierre.nota]+"), "+(i.cierre.nota>=m.aprob?"aprobado":"desaprobado")}. El registro ya no se puede modificar.`);
+  $("#e-aviso").textContent=avisos.join(" ");
+  $("#b-asentar").disabled=lock||!t&&!$("#e-aus").checked;
+  if(!$("#ficha-prev").classList.contains("hidden"))$("#ficha-prev").innerHTML=`<div class="sheet">${fichaBody(i)}</div>`;
+}
+$("#t-lista").addEventListener("click",ev=>{const r=ev.target.closest("[data-ins]");if(!r)return;selIns=r.dataset.ins;evalKey="";$("#e-nota").dataset.touched="";$("#ficha-prev").classList.add("hidden");render();$("#eval").scrollIntoView({behavior:"smooth"})});
+$("#t-lista").addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.dataset.ins)ev.target.click()});
+$("#t-mesa").addEventListener("change",()=>{selIns=null;render()});
+$("#t-prof").addEventListener("change",()=>{evalKey="";render()});
+$("#e-rub").addEventListener("click",ev=>{const b=ev.target.closest(".lv");if(!b||b.disabled)return;miEval[b.dataset.c]=b.dataset.l;renderEval()});
+$("#e-nota").addEventListener("input",ev=>ev.target.dataset.touched="1");
+$("#e-aus").addEventListener("change",renderEval);
+$("#b-guardar").addEventListener("click",async()=>{
+  const i=cache.inscripciones[selIns];const prof=+$("#t-prof").value||0;const m=cache.mesas[i.mesa];$("#e-err").textContent="";
+  if(!completa({niveles:miEval})){$("#e-err").textContent="Falta asignar nivel a algún criterio.";return}
+  const id=i.id+"__p"+prof;
+  try{await put("evaluaciones",id,{id,ins:i.id,mesa:i.mesa,prof,profesor:m.tribunal[prof],niveles:{...miEval},obs:$("#e-obs").value.trim(),fecha:new Date().toISOString()});toast("Calificación guardada.")}
+  catch(err){$("#e-err").textContent="No se pudo guardar: "+(err?.message||err)}
+});
+$("#b-asentar").addEventListener("click",async()=>{
+  const i=cache.inscripciones[selIns];const m=cache.mesas[i.mesa];const e=$("#a-err");e.textContent="";
+  const aus=$("#e-aus").checked;
+  const comp=m.tribunal.map((p,k)=>cache.evaluaciones[i.id+"__p"+k]).filter(x=>x&&completa(x));
+  const nota=+$("#e-nota").value;
+  if(!aus){
+    if(comp.length<2){e.textContent="Se necesitan al menos dos calificaciones del tribunal.";return}
+    if(!Number.isInteger(nota)||nota<1||nota>10){e.textContent="La nota definitiva debe ser un entero de 1 a 10.";return}
+  }
+  const prom=comp.length?comp.reduce((s,x)=>s+totEval(x),0)/comp.length:null;
+  try{
+    const ex=await getFresh("inscripciones",i.id);
+    if(ex?.cierre){toast("Este registro ya estaba asentado.");return}
+    await put("inscripciones",i.id,{...(ex||i),cierre:{ausente:aus,nota:aus?null:nota,promedio:prom,resultado:aus?"Ausente":nota>=m.aprob?"Aprobado":"Desaprobado",fecha:new Date().toISOString(),por:m.tribunal[+$("#t-prof").value||0]}});
+    toast("Asentado en el acta.");
+  }catch(err){e.textContent="No se pudo asentar: "+(err?.message||err)}
+});
+$("#b-mesa").addEventListener("click",async()=>{
+  const e=$("#mesa-err");e.textContent="";
+  const f=$("#m-fecha").value,h=$("#m-hora").value||"08:00";
+  const trib=$("#m-trib").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  const nb=$("#m-nb").value.trim();
+  if(!f){e.textContent="Indicá la fecha.";return}
+  if(trib.length<2){e.textContent="El tribunal debe tener al menos dos profesores.";return}
+  if(nb&&!/^https:\/\//.test(nb)){e.textContent="El enlace debe empezar con https://";return}
+  const id="M-"+f.replace(/-/g,"")+"-"+h.replace(":","");
+  if(cache.mesas[id]){e.textContent="Ya existe una mesa en esa fecha y hora.";return}
+  try{await put("mesas",id,{id,fecha:f,hora:h,llamado:$("#m-llamado").value.trim()||"Mesa de examen",aula:$("#m-aula").value.trim(),aprob:Math.min(10,Math.max(1,+$("#m-aprob").value||6)),tribunal:trib,notebook:nb,creada:new Date().toISOString()});
+    $("#t-mesa").value=id;["m-fecha","m-llamado","m-aula","m-trib","m-nb"].forEach(x=>$("#"+x).value="");$("#d-mesa").open=false;selIns=null;render();toast("Mesa creada.")}
+  catch(err){e.textContent="No se pudo crear: "+(err?.message||err)}
+});
+
+/* ───────── documentos: ficha y acta ───────── */
+const DOCCSS=`body{font:13px/1.45 Georgia,'Times New Roman',serif;color:#111;margin:0;padding:24px}.sheet{max-width:780px;margin:auto}h1{font:600 18px/1.2 Arial,sans-serif;margin:0}h2{font:600 14px Arial,sans-serif;margin:18px 0 6px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:5px 7px;text-align:left;vertical-align:top}th{background:#f0f0f0;font:600 12px Arial,sans-serif}.cab{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}.cab small{display:block;font:12px Arial,sans-serif;color:#444}.firmas{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}.firmas div{border-top:1px solid #111;padding-top:6px;font-size:12px;text-align:center}@page{size:A4;margin:16mm}`;
+function cab(titulo,cod){return`<div class="cab"><div><h1>${titulo}</h1><small>Física I · Examen final oral integrador</small><small>UTN Facultad Regional San Rafael · Departamento de Materias Básicas</small></div><div style="text-align:right"><small>${cod}</small></div></div>`}
+function fichaBody(i){
+  const m=cache.mesas[i.mesa];const evs=m.tribunal.map((p,k)=>cache.evaluaciones[i.id+"__p"+k]);
+  const c=i.cierre;
+  return cab("Ficha Individual de Evaluación","FI-F1-01")+
+  `<table><tr><th>Estudiante</th><td>${esc(i.apellido)}, ${esc(i.nombre)}</td><th>Legajo</th><td>${esc(i.legajo)}</td></tr>
+  <tr><th>DNI</th><td>${esc(i.dni||"")}</td><th>Mesa</th><td>${esc(fLarga(m))}</td></tr>
+  <tr><th>Turno</th><td>${esc(m.llamado||"")}</td><th>Aula</th><td>${esc(m.aula||"")}</td></tr></table>
+  <h2>Tarjetas</h2><table><tr><th>Extraídas en el sorteo (${esc(fdt(i.sorteo))})</th><td>${i.tarjetas.map(x=>esc(x+" · "+CARD[x].titulo)).join("<br>")}</td></tr>
+  <tr><th>Elegida para defender (${esc(fdt(i.eleccion))})</th><td>${i.elegida?esc(i.elegida+" · "+CARD[i.elegida].titulo):"Sin elección registrada"}</td></tr>
+  <tr><th>Pregunta integradora</th><td>${i.elegida?"Eje "+esc(CARD[i.elegida].integradora.eje)+" · "+esc(CARD[i.elegida].integradora.t):""}</td></tr></table>
+  <h2>Rúbrica institucional</h2><table><tr><th>Criterio</th>${m.tribunal.map(p=>`<th>${esc(p)}</th>`).join("")}<th>Promedio</th></tr>
+  ${RUBRICA.map(cr=>{const v=evs.map(e=>e?.niveles?.[cr.id]?PTS[cr.id][e.niveles[cr.id]]:null),ok=v.filter(x=>x!==null);return`<tr><td>${esc(cr.criterio)} (${cr.puntaje})</td>${evs.map(e=>`<td>${e?.niveles?.[cr.id]?esc(NIV[e.niveles[cr.id]])+" · "+fmt(PTS[cr.id][e.niveles[cr.id]]):""}</td>`).join("")}<td>${ok.length?fmt(ok.reduce((a,b)=>a+b,0)/ok.length):""}</td></tr>`}).join("")}
+  <tr><th>Total</th>${evs.map(e=>`<th>${e&&completa(e)?fmt(totEval(e)):""}</th>`).join("")}<th>${c?.promedio!=null?fmt(c.promedio):""}</th></tr></table>
+  <h2>Observaciones</h2><table>${evs.map((e,k)=>`<tr><th style="width:30%">${esc(m.tribunal[k])}</th><td>${esc(e?.obs||"")}</td></tr>`).join("")}</table>
+  <h2>Dictamen</h2><table><tr><th>Calificación</th><td>${c?(c.ausente?"Ausente":esc(c.nota)+" ("+LETRAS[c.nota]+")"):"Pendiente"}</td><th>Resultado</th><td>${c?esc(c.resultado):""}</td></tr>
+  <tr><th>Asentado</th><td colspan="3">${c?esc(fdt(c.fecha)):""}</td></tr></table>
+  <div class="firmas">${m.tribunal.map(p=>`<div>${esc(p)}</div>`).join("")}</div>`;
+}
+function actaBody(m){
+  const ins=Object.values(cache.inscripciones).filter(i=>i.mesa===m.id).sort((a,b)=>(a.apellido+a.nombre).localeCompare(b.apellido+b.nombre,"es"));
+  const ap=ins.filter(i=>i.cierre&&!i.cierre.ausente&&i.cierre.nota>=m.aprob).length,
+        de=ins.filter(i=>i.cierre&&!i.cierre.ausente&&i.cierre.nota<m.aprob).length,
+        au=ins.filter(i=>i.cierre?.ausente).length,pe=ins.filter(i=>!i.cierre).length;
+  return cab("Acta de examen final oral","Física I")+
+  `<table><tr><th>Fecha</th><td>${esc(fLarga(m))}</td><th>Turno</th><td>${esc(m.llamado||"")}</td></tr>
+  <tr><th>Aula</th><td>${esc(m.aula||"")}</td><th>Aprobación</th><td>${esc(m.aprob)} (${LETRAS[m.aprob]||""})</td></tr>
+  <tr><th>Tribunal</th><td colspan="3">${m.tribunal.map((p,k)=>esc(p)+(k===0?" (presidente)":"")).join(" · ")}</td></tr></table>
+  <h2>Estudiantes</h2><table><thead><tr><th>N.º</th><th>Legajo</th><th>Apellido y nombre</th><th>Tarjetas extraídas</th><th>Defendida</th><th>Nota</th><th>En letras</th><th>Resultado</th></tr></thead><tbody>
+  ${ins.length?ins.map((i,k)=>`<tr><td>${k+1}</td><td>${esc(i.legajo)}</td><td>${esc(i.apellido)}, ${esc(i.nombre)}</td><td>${esc(i.tarjetas.join(", "))}</td><td>${esc(i.elegida||"–")}</td><td>${i.cierre&&!i.cierre.ausente?esc(i.cierre.nota):""}</td><td>${i.cierre&&!i.cierre.ausente?LETRAS[i.cierre.nota]:""}</td><td>${i.cierre?esc(i.cierre.resultado):"Pendiente"}</td></tr>`).join(""):`<tr><td colspan="8">Sin inscriptos.</td></tr>`}
+  </tbody></table>
+  <h2>Resumen</h2><table><tr><th>Inscriptos</th><td>${ins.length}</td><th>Aprobados</th><td>${ap}</td><th>Desaprobados</th><td>${de}</td><th>Ausentes</th><td>${au}</td><th>Pendientes</th><td>${pe}</td></tr></table>
+  <div class="firmas">${m.tribunal.map(p=>`<div>${esc(p)}</div>`).join("")}</div>`;
+}
+const docHTML=(t,b)=>`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${esc(t)}</title><style>${DOCCSS}</style></head><body><div class="sheet">${b}</div></body></html>`;
+async function bajar(filename,data,errEl){
+  errEl.textContent="";
+  if(!window.claude?.use){
+    try{const u=URL.createObjectURL(new Blob([data],{type:filename.endsWith(".csv")?"text/csv;charset=utf-8":"text/html;charset=utf-8"}));
+      const a=document.createElement("a");a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true}
+    catch(e){errEl.textContent="No se pudo descargar el archivo.";return false}
+  }
+  let d=null;try{d=await window.claude?.use?.("downloads")}catch(e){}
+  if(!d){errEl.textContent="La descarga no está disponible en esta vista. El documento se muestra en pantalla.";return false}
+  try{await d.save({filename,data});return true}
+  catch(e){if(e?.code!=="declined")errEl.textContent="No se pudo descargar ("+(e?.code||e)+")."}
+}
+$("#b-ficha").addEventListener("click",()=>{const i=cache.inscripciones[selIns];if(!i)return;
+  bajar(`Ficha_FI-F1-01_${safe(i.legajo)}_${safe(i.mesa)}.html`,docHTML("Ficha FI-F1-01 · "+i.apellido,fichaBody(i)),$("#a-err")).then(ok=>{if(ok===false){$("#ficha-prev").classList.remove("hidden");renderEval()}})});
+$("#b-ver-ficha").addEventListener("click",()=>{const el=$("#ficha-prev");el.classList.toggle("hidden");$("#b-ver-ficha").textContent=el.classList.contains("hidden")?"Ver ficha":"Ocultar ficha";renderEval()});
+$("#b-comprobante").addEventListener("click",()=>{const i=insActual;if(!i)return;const m=cache.mesas[i.mesa];
+  const b=cab("Comprobante de inscripción y elección de tarjeta","Física I")+`<table><tr><th>Estudiante</th><td>${esc(i.apellido)}, ${esc(i.nombre)}</td></tr><tr><th>Legajo</th><td>${esc(i.legajo)}</td></tr><tr><th>Mesa</th><td>${esc(fLarga(m))} · ${esc(m.llamado||"")}</td></tr><tr><th>Tarjetas extraídas</th><td>${i.tarjetas.map(x=>esc(x+" · "+CARD[x].titulo)).join("<br>")} <br><small>Sorteo: ${esc(fdt(i.sorteo))}</small></td></tr><tr><th>Tarjeta elegida</th><td>${esc(i.elegida+" · "+CARD[i.elegida].titulo)}<br><small>Elección: ${esc(fdt(i.eleccion))}</small></td></tr><tr><th>Registro</th><td>${esc(i.id)}</td></tr></table>`;
+  bajar(`Comprobante_FisicaI_${safe(i.legajo)}.html`,docHTML("Comprobante",b),$("#ins-err"))});
+function renderActa(){
+  fillMesaSelect($("#a-mesa"));
+  const m=cache.mesas[$("#a-mesa").value];
+  $("#acta-doc").innerHTML=m?`<div class="sheet">${actaBody(m)}</div>`:"";
+}
+$("#a-mesa").addEventListener("change",renderActa);
+$("#b-acta").addEventListener("click",()=>{const m=cache.mesas[$("#a-mesa").value];if(!m)return;bajar(`Acta_FisicaI_${safe(m.id)}.html`,docHTML("Acta Física I "+m.fecha,actaBody(m)),$("#acta-err"))});
+$("#b-csv").addEventListener("click",()=>{const m=cache.mesas[$("#a-mesa").value];if(!m)return;
+  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const ins=Object.values(cache.inscripciones).filter(i=>i.mesa===m.id).sort((a,b)=>(a.apellido+a.nombre).localeCompare(b.apellido+b.nombre,"es"));
+  const rows=[["Legajo","Apellido","Nombre","DNI","Tarjeta 1","Tarjeta 2","Tarjeta defendida","Fecha sorteo","Fecha elección","Nota","Nota en letras","Resultado","Promedio tribunal"],
+    ...ins.map(i=>[i.legajo,i.apellido,i.nombre,i.dni,i.tarjetas[0],i.tarjetas[1],i.elegida||"",i.sorteo,i.eleccion||"",i.cierre&&!i.cierre.ausente?i.cierre.nota:"",i.cierre&&!i.cierre.ausente?LETRAS[i.cierre.nota]:"",i.cierre?.resultado||"Pendiente",i.cierre?.promedio!=null?String(i.cierre.promedio).replace(".",","):""])];
+  bajar(`Acta_FisicaI_${safe(m.id)}.csv`,"\ufeff"+rows.map(r=>r.map(q).join(";")).join("\r\n"),$("#acta-err"))});
+
+/* ───────── ciclo ───────── */
+function render(){renderEstudiante();renderTribunal();renderActa()}
+addEventListener("claude:export",e=>{const m=cache.mesas[$("#a-mesa").value];if(!m)return;
+  e.detail.setRows("#acta-doc",Object.values(cache.inscripciones).filter(i=>i.mesa===m.id).map(i=>({Legajo:i.legajo,Estudiante:i.apellido+", "+i.nombre,"Tarjetas extraídas":i.tarjetas.join(", "),Defendida:i.elegida||"",Nota:i.cierre?.nota??"",Resultado:i.cierre?.resultado||"Pendiente"})))});
+route();escala(0);render();boot();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#f-legajo,#f-apellido,#f-nombre,#f-dni,#f-correo,#m-fecha,#m-hora,#m-llamado,#m-aula,#m-aprob,#m-trib,#m-nb,#e-obs').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
