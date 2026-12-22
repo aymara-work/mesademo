@@ -1,14 +1,14 @@
-# Examen final integrador mediante tarjetas · Física I
+# Sistema común de exámenes finales integradores · Física I
 
 Universidad Tecnológica Nacional · Departamento de Materias Básicas
 
-Demostración de la propuesta de protocolo de examen final integrador mediante tarjetas en Moodle, aplicada a Física I con el Banco Oficial de Tarjetas (53 tarjetas). Documento para consideración del Consejo Departamental · Versión de trabajo.
+Propuesta de criterios académicos comunes para acreditar los aprendizajes esenciales de Álgebra y Geometría Analítica, Análisis Matemático I y Física I en las Facultades Regionales de la UTN, con su fundamentación y una demostración del protocolo aplicada al banco piloto de Física I (53 tarjetas).
 
 ## Vistas
 
 | Dirección | Contenido |
 |---|---|
-| `#protocolo` | Fundamentación completa: objeto, banco, sorteo, coloquio, rúbrica, organización de la mesa, garantías, piloto y tratamiento por el Consejo |
+| `#protocolo` | Síntesis ejecutiva, fundamentación (problema, pilares, tarjeta, mecanismo de selección, defensa oral, rúbrica, garantías, marco normativo, hoja de ruta) y protocolo operativo de la mesa |
 | `#banco` | Alcance temático del banco: situación, temas y resultados de aprendizaje de cada tarjeta, filtrables por eje |
 | `#estudiante` | Actividad de sorteo, tema definitivo, horario individual y preparación |
 | `#tribunal` | Registro del sorteo, calificación por profesor, contingencias y asiento en acta |
@@ -34,6 +34,7 @@ Demostración de la propuesta de protocolo de examen final integrador mediante t
 
 - `index.html`: la aplicación completa.
 - `cards.js`: banco de tarjetas, ejes y familias. Las modificaciones de contenido se hacen en este archivo.
+- `explica.js`: animación explicativa del circuito y gráficos interactivos de la fundamentación (tarjeta interactiva, simulador del mecanismo de selección, calculadora de la rúbrica, organización de la mesa y hoja de ruta).
 
 ## Alcance de esta versión
 
